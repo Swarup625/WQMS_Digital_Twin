@@ -1,0 +1,6 @@
+{
+    "Han River": -0.005033214032329944,
+    "Jin River": -0.008575789237120792,
+    "percentile": 95,
+    "score_definition": "-IsolationForest.decision_function()"
+}

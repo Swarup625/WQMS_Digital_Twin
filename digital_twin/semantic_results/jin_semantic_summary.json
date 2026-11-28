@@ -1,0 +1,98 @@
+{
+    "dataset": "Jin",
+    "total_rows": 7293,
+    "parameters": [
+        "WT",
+        "pH",
+        "DO",
+        "CODMn",
+        "NH3-N",
+        "TP",
+        "TN",
+        "EC",
+        "Turbidity"
+    ],
+    "semantic_ranking": [
+        "DO",
+        "WT",
+        "TN",
+        "pH",
+        "EC",
+        "CODMn",
+        "NH3-N",
+        "TP",
+        "Turbidity"
+    ],
+    "modes": {
+        "ALL_9": {
+            "selected_parameters": [
+                "DO",
+                "WT",
+                "TN",
+                "pH",
+                "EC",
+                "CODMn",
+                "NH3-N",
+                "TP",
+                "Turbidity"
+            ],
+            "parameter_count": 9,
+            "feature_reduction_percent": 0.0,
+            "mean_original_payload_bytes": 201.28,
+            "mean_semantic_payload_bytes": 201.28,
+            "mean_byte_reduction_percent": 0.0
+        },
+        "TOP_7": {
+            "selected_parameters": [
+                "DO",
+                "WT",
+                "TN",
+                "pH",
+                "EC",
+                "CODMn",
+                "NH3-N"
+            ],
+            "parameter_count": 7,
+            "feature_reduction_percent": 22.22,
+            "mean_original_payload_bytes": 201.28,
+            "mean_semantic_payload_bytes": 152.59,
+            "mean_byte_reduction_percent": 24.36
+        },
+        "TOP_5": {
+            "selected_parameters": [
+                "DO",
+                "WT",
+                "TN",
+                "pH",
+                "EC"
+            ],
+            "parameter_count": 5,
+            "feature_reduction_percent": 44.44,
+            "mean_original_payload_bytes": 201.28,
+            "mean_semantic_payload_bytes": 106.99,
+            "mean_byte_reduction_percent": 47.19
+        },
+        "TOP_3": {
+            "selected_parameters": [
+                "DO",
+                "WT",
+                "TN"
+            ],
+            "parameter_count": 3,
+            "feature_reduction_percent": 66.67,
+            "mean_original_payload_bytes": 201.28,
+            "mean_semantic_payload_bytes": 64.75,
+            "mean_byte_reduction_percent": 68.03
+        },
+        "DO_ONLY": {
+            "selected_parameters": [
+                "DO"
+            ],
+            "parameter_count": 1,
+            "feature_reduction_percent": 88.89,
+            "mean_original_payload_bytes": 201.28,
+            "mean_semantic_payload_bytes": 22.01,
+            "mean_byte_reduction_percent": 89.09
+        }
+    }
+}

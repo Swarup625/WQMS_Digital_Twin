@@ -1,0 +1,14 @@
+{
+    "broker": "localhost",
+    "port": 1883,
+    "keepalive": 60,
+
+    "topics": {
+        "han": "wqms/han/telemetry",
+        "jin": "wqms/jin/telemetry"
+    },
+
+    "qos": 1,
+
+    "retain": false
+}

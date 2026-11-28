@@ -1,0 +1,74 @@
+{
+    "parameters": [
+        "WT",
+        "pH",
+        "DO",
+        "CODMn",
+        "NH3-N",
+        "TP",
+        "TN",
+        "EC",
+        "Turbidity"
+    ],
+
+    "datasets": {
+        "Han": {
+            "ranking": [
+                "DO",
+                "NH3-N",
+                "pH",
+                "WT",
+                "CODMn",
+                "TN",
+                "EC",
+                "TP",
+                "Turbidity"
+            ]
+        },
+
+        "Jin": {
+            "ranking": [
+                "DO",
+                "WT",
+                "TN",
+                "pH",
+                "EC",
+                "CODMn",
+                "NH3-N",
+                "TP",
+                "Turbidity"
+            ]
+        }
+    },
+
+    "tasks": {
+        "DO_FORECASTING": {
+            "description": "Forecast future dissolved oxygen conditions",
+            "selection_method": "ranked_top_k",
+            "k": 5
+        },
+
+        "GENERAL_MONITORING": {
+            "description": "General water quality monitoring",
+            "selection_method": "all"
+        },
+
+        "POLLUTION_ASSESSMENT": {
+            "description": "Assess water-quality parameters relevant to pollution",
+            "selection_method": "ranked_top_k",
+            "k": 5
+        },
+
+        "TURBIDITY_FORECASTING": {
+            "description": "Forecast future turbidity conditions",
+            "selection_method": "ranked_top_k",
+            "k": 5
+        },
+
+        "WATER_QUALITY_RISK": {
+            "description": "Assess overall water-quality risk",
+            "selection_method": "ranked_top_k",
+            "k": 7
+        }
+    }
+}

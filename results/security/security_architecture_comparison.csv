@@ -1,0 +1,6 @@
+attack_percent,total,IF_detected,IF_detection_rate_%,GRU_detected,GRU_detection_rate_%,Combined_detected,Combined_detection_rate_%
+10,600,12,2.0,261,43.5,270,45.0
+20,600,12,2.0,598,99.6666666667,598,99.6666666667
+30,600,12,2.0,600,100.0,600,100.0
+40,600,12,2.0,600,100.0,600,100.0
+50,600,12,2.0,600,100.0,600,100.0

@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Semantic Analysis | AquaTwin
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <style>
+
+        .semantic-page {
+            min-height: 100vh;
+            padding: 28px;
+        }
+
+        .semantic-container {
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .semantic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .semantic-title h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .semantic-title p {
+            margin-top: 8px;
+            opacity: 0.65;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 17px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: inherit;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.10);
+            transition: 0.2s ease;
+        }
+
+        .nav-button:hover {
+            background: rgba(255,255,255,0.11);
+        }
+
+        .nav-button.active {
+            background: rgba(80,140,255,0.18);
+            border-color: rgba(80,140,255,0.40);
+        }
+
+        .control-card,
+        .panel {
+            padding: 22px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .control-card {
+            margin-bottom: 22px;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 18px;
+            align-items: end;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-group label {
+            font-size: 13px;
+            opacity: 0.65;
+        }
+
+        .control-group select {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(0,0,0,0.25);
+            color: inherit;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .load-button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+            background: #2563eb;
+            transition: 0.2s ease;
+        }
+
+        .load-button:hover {
+            background: #1d4ed8;
+        }
+
+        .status-line {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 15px;
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #777;
+        }
+
+        .status-dot.online {
+            background: #22c55e;
+        }
+
+        .status-dot.error {
+            background: #ef4444;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .metric-card {
+            padding: 17px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.045);
+            border: 1px solid rgba(255,255,255,0.08);
+            min-width: 0;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            opacity: 0.6;
+            margin-bottom: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 22px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+
+        .metric-sub {
+            margin-top: 5px;
+            font-size: 11px;
+            opacity: 0.55;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 22px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .panel-title {
+            font-size: 17px;
+            font-weight: 650;
+        }
+
+        .panel-description {
+            font-size: 12px;
+            opacity: 0.55;
+            margin-top: 4px;
+        }
+
+        .parameter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            min-height: 40px;
+        }
+
+        .parameter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(80,140,255,0.13);
+            border: 1px solid rgba(80,140,255,0.25);
+            font-size: 13px;
+        }
+
+        .parameter-rank {
+            font-size: 10px;
+            opacity: 0.5;
+        }
+
+        .payload-box {
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.22);
+            border: 1px solid rgba(255,255,255,0.06);
+            margin-bottom: 12px;
+        }
+
+        .payload-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 9px;
+            font-size: 13px;
+        }
+
+        .payload-size {
+            font-weight: 700;
+        }
+
+        .payload-hex {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 11px;
+            line-height: 1.7;
+            word-break: break-all;
+            opacity: 0.72;
+        }
+
+        .progress-row {
+            margin-bottom: 17px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-size: 12px;
+            opacity: 0.7;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: #3b82f6;
+            transition: width 0.5s ease;
+        }
+
+        .data-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 11px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            opacity: 0.55;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .data-table td {
+            padding: 11px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .value-ok {
+            color: #4ade80;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 20px;
+            opacity: 0.5;
+            font-size: 13px;
+        }
+
+        .semantic-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            font-size: 11px;
+            opacity: 0.4;
+        }
+
+        @media (max-width: 1250px) {
+
+            .metric-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+        }
+
+        @media (max-width: 1000px) {
+
+            .metric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .control-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .semantic-page {
+                padding: 16px;
+            }
+
+            .semantic-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .metric-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+
+<style id="imc-inspired-theme">
+/* ============================================================
+   AQUATWIN — IMC-INSPIRED VISUAL SYSTEM
+   Inspired by the visual language of India Mobile Congress 2026:
+   dark technology canvas, electric blue/cyan gradients,
+   oversized typography, glowing rings, premium glass panels.
+   ============================================================ */
+
+:root {
+    --imc-bg: #030812;
+    --imc-bg-2: #071321;
+    --imc-panel: rgba(8, 20, 37, 0.78);
+    --imc-panel-strong: rgba(10, 25, 45, 0.94);
+    --imc-border: rgba(83, 178, 255, 0.18);
+    --imc-border-bright: rgba(68, 201, 255, 0.42);
+    --imc-cyan: #28c7ff;
+    --imc-blue: #3182ff;
+    --imc-purple: #8a5cff;
+    --imc-text: #f4f8ff;
+    --imc-muted: #8da4c2;
+}
+
+/* Overall canvas */
+body {
+    background:
+        radial-gradient(circle at 8% 8%, rgba(30, 128, 255, 0.13), transparent 27%),
+        radial-gradient(circle at 88% 14%, rgba(111, 76, 255, 0.12), transparent 25%),
+        radial-gradient(circle at 50% 90%, rgba(0, 195, 255, 0.06), transparent 30%),
+        linear-gradient(135deg, var(--imc-bg), var(--imc-bg-2) 55%, #02060d);
+    color: var(--imc-text);
+    overflow-x: hidden;
+}
+
+/* Decorative IMC-style network glow */
+.semantic-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 28px 32px 55px;
+}
+
+.semantic-page::before,
+.semantic-page::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border: 1px solid rgba(40, 199, 255, 0.10);
+    border-radius: 50%;
+}
+
+.semantic-page::before {
+    width: 520px;
+    height: 520px;
+    right: -230px;
+    top: 90px;
+    box-shadow:
+        0 0 80px rgba(49, 130, 255, 0.08),
+        inset 0 0 80px rgba(49, 130, 255, 0.04);
+}
+
+.semantic-page::after {
+    width: 280px;
+    height: 280px;
+    left: -150px;
+    bottom: 100px;
+    box-shadow: 0 0 70px rgba(138, 92, 255, 0.08);
+}
+
+.semantic-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1540px;
+}
+
+/* Header / hero */
+.semantic-header {
+    min-height: 150px;
+    padding: 22px 0 30px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid rgba(90, 170, 255, 0.13);
+    position: relative;
+}
+
+.semantic-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 210px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--imc-cyan), var(--imc-blue), transparent);
+    box-shadow: 0 0 18px rgba(40, 199, 255, 0.55);
+}
+
+.semantic-title {
+    max-width: 720px;
+}
+
+.semantic-title::before {
+    content: "AQUATWIN • DIGITAL WATER INFRASTRUCTURE";
+    display: block;
+    margin-bottom: 13px;
+    color: var(--imc-cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.6px;
+}
+
+.semantic-title h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+    margin: 0;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff 0%, #d8f6ff 42%, #6bcfff 72%, #9d83ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 35px rgba(49, 130, 255, 0.10);
+}
+
+.semantic-title p {
+    max-width: 620px;
+    margin-top: 16px;
+    color: var(--imc-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Navigation */
+.nav-buttons {
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid rgba(82, 170, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(2, 9, 18, 0.58);
+    backdrop-filter: blur(16px);
+}
+
+.nav-button {
+    padding: 10px 15px;
+    border: 1px solid transparent !important;
+    border-radius: 9px;
+    color: #91a9c7 !important;
+    background: transparent !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .2px;
+}
+
+.nav-button:hover {
+    color: #ffffff !important;
+    border-color: rgba(40, 199, 255, .22) !important;
+    background: rgba(40, 199, 255, .07) !important;
+}
+
+.nav-button.active {
+    color: #dff8ff !important;
+    border-color: rgba(40, 199, 255, .38) !important;
+    background: linear-gradient(135deg, rgba(40,199,255,.17), rgba(49,130,255,.10)) !important;
+    box-shadow: 0 0 22px rgba(40, 199, 255, .10);
+}
+
+/* Controls */
+.control-card,
+.panel,
+.metric-card {
+    background:
+        linear-gradient(145deg, rgba(11, 29, 50, .88), rgba(4, 13, 25, .82));
+    border: 1px solid var(--imc-border);
+    box-shadow:
+        0 18px 55px rgba(0, 0, 0, .24),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    backdrop-filter: blur(16px);
+}
+
+.control-card {
+    border-radius: 18px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.control-card::before,
+.panel::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 1px;
+    top: 0;
+    left: 28px;
+    background: linear-gradient(90deg, var(--imc-cyan), transparent);
+    box-shadow: 0 0 16px rgba(40,199,255,.45);
+}
+
+/* Metric cards */
+.metric-grid {
+    gap: 14px;
+}
+
+.metric-card {
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.metric-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    right: -55px;
+    bottom: -55px;
+    border-radius: 50%;
+    border: 1px solid rgba(40,199,255,.12);
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--imc-border-bright);
+    box-shadow: 0 16px 40px rgba(0,0,0,.28), 0 0 28px rgba(40,199,255,.07);
+}
+
+.metric-label {
+    color: #80a2c8 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-size: 10px !important;
+    font-weight: 800;
+}
+
+.metric-value {
+    color: #f7fbff !important;
+    font-size: 28px !important;
+    font-weight: 800;
+    text-shadow: 0 0 18px rgba(40,199,255,.12);
+}
+
+.metric-sub {
+    color: #6e89a9 !important;
+}
+
+/* Panels */
+.panel {
+    border-radius: 18px;
+    padding: 22px;
+    position: relative;
+}
+
+.panel-title {
+    color: #f3f8ff !important;
+    font-size: 16px !important;
+    font-weight: 800;
+    letter-spacing: .2px;
+}
+
+.panel-description {
+    color: #7f9ab9 !important;
+}
+
+/* Task controls */
+select,
+button,
+.load-button {
+    border-radius: 10px !important;
+}
+
+select {
+    background: #071522 !important;
+    border-color: rgba(75, 168, 255, .22) !important;
+    color: #eaf7ff !important;
+}
+
+.load-button {
+    background: linear-gradient(100deg, #087ed4, #315ff5) !important;
+    border: 1px solid rgba(115, 218, 255, .42) !important;
+    box-shadow: 0 8px 25px rgba(20, 115, 255, .20);
+    font-weight: 800;
+}
+
+.load-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(20, 115, 255, .28);
+}
+
+/* Progress / reduction visuals */
+.progress-track {
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(255,255,255,.06);
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--imc-cyan), var(--imc-blue), var(--imc-purple)) !important;
+    box-shadow: 0 0 15px rgba(49,130,255,.35);
+}
+
+/* Status */
+.status-dot {
+    background: var(--imc-cyan) !important;
+    box-shadow: 0 0 10px var(--imc-cyan) !important;
+}
+
+/* Tables */
+.data-table-wrapper {
+    border: 1px solid rgba(80, 170, 255, .13);
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.data-table th {
+    background: rgba(20, 67, 110, .22) !important;
+    color: #89b8e5 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px !important;
+}
+
+.data-table td {
+    border-color: rgba(255,255,255,.055) !important;
+}
+
+/* Payload blocks */
+.payload-box {
+    background:
+        radial-gradient(circle at top right, rgba(49,130,255,.10), transparent 35%),
+        rgba(2, 9, 18, .72) !important;
+    border: 1px solid rgba(75,168,255,.16) !important;
+    border-radius: 13px !important;
+}
+
+.payload-hex {
+    color: #67d9ff !important;
+}
+
+/* Footer */
+.semantic-footer {
+    color: #59728f !important;
+    border-top: 1px solid rgba(80,170,255,.08);
+    margin-top: 38px;
+}
+
+/* Mobile */
+@media (max-width: 850px) {
+    .semantic-page {
+        padding: 20px 16px 40px;
+    }
+
+    .semantic-header {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .nav-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .semantic-title h1 {
+        font-size: 40px;
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+
+<div class="semantic-page">
+
+<div class="semantic-container">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header class="semantic-header">
+
+        <div class="semantic-title">
+
+            <h1>
+                Semantic Analysis
+            </h1>
+
+            <p>
+                Task-oriented water-quality telemetry
+                from the current MQTT session
+            </p>
+
+        </div>
+
+
+        <div class="nav-buttons">
+
+            <a
+                href="/"
+                class="nav-button"
+            >
+                Digital Twin
+            </a>
+
+            <a
+                href="/semantic"
+                class="nav-button active"
+            >
+                Semantic Analysis
+            </a>
+
+            <a
+                href="/mqtt"
+                class="nav-button"
+            >
+                MQTT Telemetry
+            </a>
+            <a href="/security" class="nav-button">Security Demo</a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTROL PANEL
+         ===================================================== -->
+
+    <section class="control-card">
+
+        <div class="control-grid">
+
+
+            <div class="control-group">
+
+                <label for="riverSelect">
+                    River / Dataset
+                </label>
+
+                <select id="riverSelect">
+
+                    <option value="han">
+                        Han River
+                    </option>
+
+                    <option value="jin">
+                        Jin River
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label for="taskSelect">
+                    Semantic Task
+                </label>
+
+                <select id="taskSelect">
+
+                    <option value="DO_FORECASTING">
+                        DO Forecasting
+                    </option>
+
+                    <option value="GENERAL_MONITORING">
+                        General Monitoring
+                    </option>
+
+                    <option value="POLLUTION_ASSESSMENT">
+                        Pollution Assessment
+                    </option>
+
+                    <option value="TURBIDITY_FORECASTING">
+                        Turbidity Forecasting
+                    </option>
+
+                    <option value="WATER_QUALITY_RISK">
+                        Water Quality Risk
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                class="load-button"
+                onclick="loadSemanticData()"
+            >
+                Analyze MQTT Stream
+            </button>
+
+        </div>
+
+
+        <div class="status-line">
+
+            <span
+                id="statusDot"
+                class="status-dot"
+            ></span>
+
+            <span id="statusText">
+                Ready — start MQTT first
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         METRICS
+         ===================================================== -->
+
+    <section class="metric-grid">
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                MQTT Observations
+            </div>
+
+            <div
+                id="observationCount"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                current MQTT session
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Sequence Range
+            </div>
+
+            <div
+                id="sequenceRange"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                first → last
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Parameters
+            </div>
+
+            <div
+                id="selectedCount"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                selected / total
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Parameter Reduction
+            </div>
+
+            <div
+                id="parameterReduction"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                feature reduction
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Full Payload
+            </div>
+
+            <div
+                id="fullBytes"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                total bytes
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Semantic Payload
+            </div>
+
+            <div
+                id="semanticBytes"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                total bytes
+            </div>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <div class="metric-label">
+                Bytes Saved
+            </div>
+
+            <div
+                id="totalBytesSaved"
+                class="metric-value"
+            >
+                —
+            </div>
+
+            <div class="metric-sub">
+                total session saving
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN GRID
+         ===================================================== -->
+
+    <section class="main-grid">
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="panel-title">
+                        Selected Semantic Parameters
+                    </div>
+
+                    <div
+                        id="taskDescription"
+                        class="panel-description"
+                    >
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="parameterList"
+                class="parameter-list"
+            >
+
+                <div class="empty-state">
+                    No analysis loaded.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="panel-title">
+                        Communication Efficiency
+                    </div>
+
+                    <div class="panel-description">
+                        Aggregate payload reduction over the MQTT session
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-row">
+
+                <div class="progress-label">
+
+                    <span>
+                        Parameter reduction
+                    </span>
+
+                    <span id="parameterReductionBarText">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="parameterReductionBar"
+                        class="progress-fill"
+                        style="width:0%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-row">
+
+                <div class="progress-label">
+
+                    <span>
+                        Byte reduction
+                    </span>
+
+                    <span id="byteReductionBarText">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="progress-track">
+
+                    <div
+                        id="byteReductionBar"
+                        class="progress-fill"
+                        style="width:0%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <div class="payload-box">
+
+                <div class="payload-header">
+
+                    <span>
+                        Average Full Binary Payload
+                    </span>
+
+                    <span
+                        id="averageFullBytes"
+                        class="payload-size"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="payload-box">
+
+                <div class="payload-header">
+
+                    <span>
+                        Average Semantic Binary Payload
+                    </span>
+
+                    <span
+                        id="averageSemanticBytes"
+                        class="payload-size"
+                    >
+                        —
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         MQTT STREAM
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <div class="panel-title">
+                    MQTT Semantic Stream
+                </div>
+
+                <div class="panel-description">
+                    Every valid observation received during the current MQTT session
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="data-table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Sequence
+                        </th>
+
+                        <th>
+                            Timestamp
+                        </th>
+
+                        <th>
+                            Full Payload
+                        </th>
+
+                        <th>
+                            Semantic Payload
+                        </th>
+
+                        <th>
+                            Bytes Saved
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="mqttStreamTable">
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="empty-state"
+                        >
+                            No MQTT observations loaded.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         LATEST SEMANTIC OBSERVATION
+         ===================================================== -->
+
+    <section
+        class="panel"
+        style="margin-top:22px;"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <div class="panel-title">
+                    Latest Semantic Observation
+                </div>
+
+                <div class="panel-description">
+                    Selected values from the latest received MQTT observation
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="data-table-wrapper">
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Rank
+                        </th>
+
+                        <th>
+                            Parameter
+                        </th>
+
+                        <th>
+                            Value
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="semanticDataTable">
+
+                    <tr>
+
+                        <td
+                            colspan="4"
+                            class="empty-state"
+                        >
+                            No data loaded.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         LATEST PAYLOAD
+         ===================================================== -->
+
+    <section
+        class="panel"
+        style="margin-top:22px;"
+    >
+
+        <div class="panel-header">
+
+            <div>
+
+                <div class="panel-title">
+                    Latest Binary Payload
+                </div>
+
+                <div class="panel-description">
+                    Full and semantic payload of the latest MQTT observation
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="payload-box">
+
+            <div class="payload-header">
+
+                <span>
+                    Full Payload
+                </span>
+
+                <span
+                    id="latestFullPayloadSize"
+                    class="payload-size"
+                >
+                    —
+                </span>
+
+            </div>
+
+            <div
+                id="latestFullPayloadHex"
+                class="payload-hex"
+            >
+                —
+            </div>
+
+        </div>
+
+
+        <div class="payload-box">
+
+            <div class="payload-header">
+
+                <span>
+                    Semantic Payload
+                </span>
+
+                <span
+                    id="latestSemanticPayloadSize"
+                    class="payload-size"
+                >
+                    —
+                </span>
+
+            </div>
+
+            <div
+                id="latestSemanticPayloadHex"
+                class="payload-hex"
+            >
+                —
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="semantic-footer">
+
+        AquaTwin ·
+        Task-Oriented Semantic Communication
+
+    </div>
+
+</div>
+</div>
+
+
+<script>
+
+    function getElement(id) {
+
+        return document.getElementById(id);
+
+    }
+
+
+    function formatNumber(
+        value,
+        digits = 4
+    ) {
+
+        if (
+            value === null ||
+            value === undefined ||
+            Number.isNaN(
+                Number(value)
+            )
+        ) {
+
+            return "—";
+
+        }
+
+        return Number(value)
+            .toFixed(digits);
+
+    }
+
+
+    function setStatus(
+        message,
+        type = ""
+    ) {
+
+        const dot =
+            getElement("statusDot");
+
+        const text =
+            getElement("statusText");
+
+        text.textContent =
+            message;
+
+        dot.className =
+            "status-dot";
+
+        if (type) {
+
+            dot.classList.add(
+                type
+            );
+
+        }
+
+    }
+
+
+    async function loadSemanticData() {
+
+        const river =
+            getElement(
+                "riverSelect"
+            ).value;
+
+        const task =
+            getElement(
+                "taskSelect"
+            ).value;
+
+        setStatus(
+            `Analyzing ${river.toUpperCase()} MQTT stream...`
+        );
+
+        try {
+
+            const response =
+                await fetch(
+                    `/api/semantic-stream/${river}?task=${encodeURIComponent(task)}`
+                );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    `HTTP ${response.status}`
+                );
+
+            }
+
+            const data =
+                await response.json();
+
+            if (
+                data.status ===
+                "no_data"
+            ) {
+
+                clearDashboard();
+
+                setStatus(
+                    "No MQTT data available. Start MQTT and receive observations first.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            if (
+                data.status !==
+                "success"
+            ) {
+
+                throw new Error(
+                    data.message ||
+                    "Semantic analysis failed"
+                );
+
+            }
+
+            renderSemanticData(
+                data
+            );
+
+            setStatus(
+                `${data.observation_count} MQTT observations analyzed`,
+                "online"
+            );
+
+        } catch (error) {
+
+            console.error(
+                error
+            );
+
+            clearDashboard();
+
+            setStatus(
+                `Failed: ${error.message}`,
+                "error"
+            );
+
+        }
+
+    }
+
+
+    function renderSemanticData(
+        data
+    ) {
+
+        const selected =
+            data.selected_parameters ||
+            [];
+
+        const selectedCount =
+            data.selected_count ??
+            selected.length;
+
+        const total =
+            data.total_parameters ??
+            9;
+
+        const parameterReduction =
+            data.parameter_reduction_percent ??
+            0;
+
+        const byteReduction =
+            data.byte_reduction_percent ??
+            0;
+
+
+        getElement(
+            "observationCount"
+        ).textContent =
+            data.observation_count ??
+            "—";
+
+
+        if (
+            data.first_sequence !== null &&
+            data.last_sequence !== null &&
+            data.first_sequence !== undefined &&
+            data.last_sequence !== undefined
+        ) {
+
+            getElement(
+                "sequenceRange"
+            ).textContent =
+                `${data.first_sequence} → ${data.last_sequence}`;
+
+        } else {
+
+            getElement(
+                "sequenceRange"
+            ).textContent =
+                "—";
+
+        }
+
+
+        getElement(
+            "selectedCount"
+        ).textContent =
+            `${selectedCount}/${total}`;
+
+
+        getElement(
+            "parameterReduction"
+        ).textContent =
+            `${formatNumber(
+                parameterReduction,
+                2
+            )}%`;
+
+
+        getElement(
+            "fullBytes"
+        ).textContent =
+            `${data.total_full_payload_bytes ?? 0} B`;
+
+
+        getElement(
+            "semanticBytes"
+        ).textContent =
+            `${data.total_semantic_payload_bytes ?? 0} B`;
+
+
+        getElement(
+            "totalBytesSaved"
+        ).textContent =
+            `${data.total_bytes_saved ?? 0} B`;
+
+
+        getElement(
+            "taskDescription"
+        ).textContent =
+            data.description ||
+            "Task-oriented semantic parameter selection";
+
+
+        getElement(
+            "parameterReductionBar"
+        ).style.width =
+            `${Math.min(
+                Math.max(
+                    parameterReduction,
+                    0
+                ),
+                100
+            )}%`;
+
+
+        getElement(
+            "parameterReductionBarText"
+        ).textContent =
+            `${formatNumber(
+                parameterReduction,
+                2
+            )}%`;
+
+
+        getElement(
+            "byteReductionBar"
+        ).style.width =
+            `${Math.min(
+                Math.max(
+                    byteReduction,
+                    0
+                ),
+                100
+            )}%`;
+
+
+        getElement(
+            "byteReductionBarText"
+        ).textContent =
+            `${formatNumber(
+                byteReduction,
+                2
+            )}%`;
+
+
+        getElement(
+            "averageFullBytes"
+        ).textContent =
+            `${formatNumber(
+                data.average_full_payload_bytes,
+                2
+            )} B`;
+
+
+        getElement(
+            "averageSemanticBytes"
+        ).textContent =
+            `${formatNumber(
+                data.average_semantic_payload_bytes,
+                2
+            )} B`;
+
+
+        renderParameterList(
+            selected
+        );
+
+        renderMQTTStream(
+            data
+        );
+
+        renderLatestObservation(
+            data
+        );
+
+        renderLatestPayload(
+            data
+        );
+
+    }
+
+
+    function renderParameterList(
+        selected
+    ) {
+
+        const container =
+            getElement(
+                "parameterList"
+            );
+
+        container.innerHTML =
+            "";
+
+        if (!selected.length) {
+
+            container.innerHTML =
+                `<div class="empty-state">
+                    No semantic parameters found.
+                 </div>`;
+
+            return;
+
+        }
+
+        selected.forEach(
+            (
+                parameter,
+                index
+            ) => {
+
+                const tag =
+                    document.createElement(
+                        "div"
+                    );
+
+                tag.className =
+                    "parameter-tag";
+
+                tag.innerHTML = `
+                    <span>
+                        ${parameter}
+                    </span>
+
+                    <span class="parameter-rank">
+                        #${index + 1}
+                    </span>
+                `;
+
+                container.appendChild(
+                    tag
+                );
+
+            }
+        );
+
+    }
+
+
+    function renderMQTTStream(
+        data
+    ) {
+
+        const tbody =
+            getElement(
+                "mqttStreamTable"
+            );
+
+        tbody.innerHTML =
+            "";
+
+        const observations =
+            data.observations ||
+            [];
+
+        if (!observations.length) {
+
+            tbody.innerHTML =
+                `<tr>
+                    <td
+                        colspan="5"
+                        class="empty-state"
+                    >
+                        No MQTT observations available.
+                    </td>
+                 </tr>`;
+
+            return;
+
+        }
+
+        observations.forEach(
+            observation => {
+
+                const fullBytes =
+                    observation.full_payload_bytes ||
+                    0;
+
+                const semanticBytes =
+                    observation.semantic_payload_bytes ||
+                    0;
+
+                const saved =
+                    fullBytes -
+                    semanticBytes;
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+                row.innerHTML = `
+
+                    <td>
+                        ${observation.sequence ?? "—"}
+                    </td>
+
+                    <td>
+                        ${observation.timestamp ?? "—"}
+                    </td>
+
+                    <td>
+                        ${fullBytes} B
+                    </td>
+
+                    <td>
+                        ${semanticBytes} B
+                    </td>
+
+                    <td class="value-ok">
+                        ${saved} B
+                    </td>
+
+                `;
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+    function renderLatestObservation(
+        data
+    ) {
+
+        const tbody =
+            getElement(
+                "semanticDataTable"
+            );
+
+        tbody.innerHTML =
+            "";
+
+        const observations =
+            data.observations ||
+            [];
+
+        if (!observations.length) {
+
+            tbody.innerHTML =
+                `<tr>
+                    <td
+                        colspan="4"
+                        class="empty-state"
+                    >
+                        No observation available.
+                    </td>
+                 </tr>`;
+
+            return;
+
+        }
+
+        const latest =
+            observations[
+                observations.length - 1
+            ];
+
+        const values =
+            latest.values ||
+            {};
+
+        const selected =
+            data.selected_parameters ||
+            [];
+
+        selected.forEach(
+            (
+                parameter,
+                index
+            ) => {
+
+                const row =
+                    document.createElement(
+                        "tr"
+                    );
+
+                row.innerHTML = `
+
+                    <td>
+                        ${index + 1}
+                    </td>
+
+                    <td>
+                        <strong>
+                            ${parameter}
+                        </strong>
+                    </td>
+
+                    <td>
+                        ${formatNumber(
+                            values[parameter],
+                            6
+                        )}
+                    </td>
+
+                    <td class="value-ok">
+                        Selected
+                    </td>
+
+                `;
+
+                tbody.appendChild(
+                    row
+                );
+
+            }
+        );
+
+    }
+
+
+    function renderLatestPayload(
+        data
+    ) {
+
+        const observations =
+            data.observations ||
+            [];
+
+        if (!observations.length) {
+            return;
+        }
+
+        const latest =
+            observations[
+                observations.length - 1
+            ];
+
+        getElement(
+            "latestFullPayloadSize"
+        ).textContent =
+            `${latest.full_payload_bytes} B`;
+
+        getElement(
+            "latestSemanticPayloadSize"
+        ).textContent =
+            `${latest.semantic_payload_bytes} B`;
+
+        getElement(
+            "latestFullPayloadHex"
+        ).textContent =
+            latest.full_payload_hex ||
+            "Not available";
+
+        getElement(
+            "latestSemanticPayloadHex"
+        ).textContent =
+            latest.semantic_payload_hex ||
+            "Not available";
+
+    }
+
+
+    function clearDashboard() {
+
+        const ids = [
+
+            "observationCount",
+            "sequenceRange",
+            "selectedCount",
+            "parameterReduction",
+            "fullBytes",
+            "semanticBytes",
+            "totalBytesSaved",
+            "averageFullBytes",
+            "averageSemanticBytes",
+            "latestFullPayloadSize",
+            "latestSemanticPayloadSize"
+
+        ];
+
+        ids.forEach(
+            id => {
+
+                getElement(
+                    id
+                ).textContent =
+                    "—";
+
+            }
+        );
+
+
+        getElement(
+            "parameterList"
+        ).innerHTML =
+            `<div class="empty-state">
+                No analysis loaded.
+             </div>`;
+
+
+        getElement(
+            "mqttStreamTable"
+        ).innerHTML =
+            `<tr>
+                <td
+                    colspan="5"
+                    class="empty-state"
+                >
+                    No MQTT observations loaded.
+                </td>
+             </tr>`;
+
+
+        getElement(
+            "semanticDataTable"
+        ).innerHTML =
+            `<tr>
+                <td
+                    colspan="4"
+                    class="empty-state"
+                >
+                    No data loaded.
+                </td>
+             </tr>`;
+
+
+        getElement(
+            "latestFullPayloadHex"
+        ).textContent =
+            "—";
+
+
+        getElement(
+            "latestSemanticPayloadHex"
+        ).textContent =
+            "—";
+
+
+        getElement(
+            "parameterReductionBar"
+        ).style.width =
+            "0%";
+
+
+        getElement(
+            "byteReductionBar"
+        ).style.width =
+            "0%";
+
+
+        getElement(
+            "parameterReductionBarText"
+        ).textContent =
+            "—";
+
+
+        getElement(
+            "byteReductionBarText"
+        ).textContent =
+            "—";
+
+    }
+
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            setStatus(
+                "Ready — start MQTT first"
+            );
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

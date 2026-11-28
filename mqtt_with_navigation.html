@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MQTT Telemetry | WQMS Secure Digital Twin</title>
+
+    <style>
+
+        :root {
+            --bg: #07111f;
+            --panel: #0d1b2a;
+            --panel-2: #102235;
+            --border: #1d354b;
+            --text: #e8f1f8;
+            --muted: #8fa7ba;
+            --accent: #35c7f4;
+            --accent-2: #55e6b2;
+            --danger: #ff6b7a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family:
+                Inter,
+                Segoe UI,
+                Arial,
+                sans-serif;
+        }
+
+        .page {
+            width: min(1500px, 94%);
+            margin: 0 auto;
+            padding: 28px 0 50px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: .4px;
+        }
+
+        .brand p {
+            margin: 7px 0 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--muted);
+            text-decoration: none;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            color: var(--text);
+            border-color: var(--accent);
+        }
+
+        .hero {
+            padding: 34px 0 24px;
+        }
+
+        .hero h2 {
+            margin: 0;
+            font-size: 31px;
+        }
+
+        .hero p {
+            margin: 8px 0 0;
+            color: var(--muted);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 8px 0 22px;
+        }
+
+        label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        select,
+        button {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 13px;
+            font-size: 13px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: var(--accent);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+
+        .dot.active {
+            background: var(--accent-2);
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 17px 19px;
+        }
+
+        .card .label {
+            color: var(--muted);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .card .value {
+            margin-top: 7px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .card .sub {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .chart-card {
+            min-height: 340px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 16px;
+        }
+
+        .chart-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .chart-title h3 {
+            margin: 0;
+            font-size: 15px;
+        }
+
+        .chart-title span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 275px;
+            display: block;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+        }
+
+        .footer {
+            color: var(--muted);
+            text-align: center;
+            font-size: 11px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 900px) {
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="page">
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <h1>
+                WQMS Secure Digital Twin
+            </h1>
+
+            <p>
+                Water-quality monitoring and digital twin platform
+            </p>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <a href="/">
+                Digital Twin
+            </a>
+
+            <a href="/semantic">
+                Semantic Communication
+            </a>
+
+            <a
+                href="/mqtt"
+                class="active"
+            >
+                MQTT Telemetry
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <section class="hero">
+
+        <h2>
+            MQTT Telemetry Monitor
+        </h2>
+
+        <p>
+            Direct visualization of water-quality observations received through MQTT.
+        </p>
+
+    </section>
+
+
+    <section class="controls">
+
+        <label for="river">
+            River
+        </label>
+
+        <select
+            id="river"
+            onchange="loadData()"
+        >
+
+            <option value="han">
+                Han River
+            </option>
+
+            <option value="jin">
+                Jin River
+            </option>
+
+        </select>
+
+
+        <div class="status">
+
+            <span
+                id="status-dot"
+                class="dot"
+            ></span>
+
+            <span id="status-text">
+                Checking stream...
+            </span>
+
+        </div>
+
+
+        <button onclick="loadData()">
+            ↻ Refresh
+        </button>
+
+    </section>
+
+
+    <section class="summary">
+
+        <div class="card">
+
+            <div class="label">
+                Observations
+            </div>
+
+            <div
+                class="value"
+                id="observation-count"
+            >
+                --
+            </div>
+
+            <div class="sub">
+                Rows stored in MQTT CSV
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="label">
+                Latest sequence
+            </div>
+
+            <div
+                class="value"
+                id="latest-sequence"
+            >
+                --
+            </div>
+
+            <div class="sub">
+                Most recently received packet
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="label">
+                Latest timestamp
+            </div>
+
+            <div
+                class="value"
+                id="latest-time"
+            >
+                --
+            </div>
+
+            <div class="sub">
+                Timestamp from MQTT telemetry
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section
+        id="charts"
+        class="charts"
+    >
+
+        <div class="empty">
+            Loading MQTT telemetry...
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        Source: MQTT telemetry CSV stored by the WQMS subscriber.
+    </div>
+
+</div>
+
+
+<script>
+
+const parameters = [
+
+    {
+        key: "WT",
+        title: "Water Temperature",
+        unit: "°C"
+    },
+
+    {
+        key: "pH",
+        title: "pH",
+        unit: ""
+    },
+
+    {
+        key: "DO",
+        title: "Dissolved Oxygen",
+        unit: "mg/L"
+    },
+
+    {
+        key: "CODMn",
+        title: "CODMn",
+        unit: "mg/L"
+    },
+
+    {
+        key: "NH3-N",
+        title: "NH3-N",
+        unit: "mg/L"
+    },
+
+    {
+        key: "TP",
+        title: "Total Phosphorus",
+        unit: "mg/L"
+    },
+
+    {
+        key: "TN",
+        title: "Total Nitrogen",
+        unit: "mg/L"
+    },
+
+    {
+        key: "EC",
+        title: "Electrical Conductivity",
+        unit: "µS/cm"
+    },
+
+    {
+        key: "Turbidity",
+        title: "Turbidity",
+        unit: "NTU"
+    }
+
+];
+
+
+function number(value) {
+
+    const result = Number(value);
+
+    return Number.isFinite(result)
+        ? result
+        : null;
+
+}
+
+
+function drawChart(canvas, rows, parameter) {
+
+    const ctx = canvas.getContext("2d");
+
+    const width = canvas.width =
+        canvas.clientWidth * window.devicePixelRatio;
+
+    const height = canvas.height =
+        canvas.clientHeight * window.devicePixelRatio;
+
+    ctx.scale(
+        window.devicePixelRatio,
+        window.devicePixelRatio
+    );
+
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    ctx.clearRect(
+        0,
+        0,
+        w,
+        h
+    );
+
+
+    const values = rows
+        .map(row => number(row[parameter.key]))
+        .filter(value => value !== null);
+
+
+    if (!values.length) {
+
+        ctx.fillStyle = "#8fa7ba";
+
+        ctx.font = "13px Segoe UI";
+
+        ctx.textAlign = "center";
+
+        ctx.fillText(
+            "No valid data",
+            w / 2,
+            h / 2
+        );
+
+        return;
+
+    }
+
+
+    const padding = {
+        left: 52,
+        right: 18,
+        top: 18,
+        bottom: 38
+    };
+
+
+    const plotW =
+        w -
+        padding.left -
+        padding.right;
+
+    const plotH =
+        h -
+        padding.top -
+        padding.bottom;
+
+
+    let min = Math.min(...values);
+    let max = Math.max(...values);
+
+    if (min === max) {
+
+        min -= 1;
+        max += 1;
+
+    }
+
+    const margin =
+        (max - min) * 0.08;
+
+    min -= margin;
+    max += margin;
+
+
+    // Grid and Y-axis labels
+
+    ctx.strokeStyle = "#1d354b";
+
+    ctx.lineWidth = 1;
+
+    ctx.fillStyle = "#8fa7ba";
+
+    ctx.font = "11px Segoe UI";
+
+    ctx.textAlign = "right";
+
+
+    for (let i = 0; i <= 4; i++) {
+
+        const y =
+            padding.top +
+            plotH * i / 4;
+
+        const value =
+            max -
+            (max - min) * i / 4;
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            padding.left,
+            y
+        );
+
+        ctx.lineTo(
+            w - padding.right,
+            y
+        );
+
+        ctx.stroke();
+
+        ctx.fillText(
+            value.toFixed(
+                Math.abs(value) < 10
+                    ? 2
+                    : 1
+            ),
+            padding.left - 8,
+            y + 4
+        );
+
+    }
+
+
+    // X-axis labels
+
+    ctx.textAlign = "center";
+
+    const labelCount = Math.min(
+        5,
+        rows.length
+    );
+
+    for (
+        let i = 0;
+        i < labelCount;
+        i++
+    ) {
+
+        const index =
+            labelCount === 1
+                ? 0
+                : Math.round(
+                    i *
+                    (rows.length - 1) /
+                    (labelCount - 1)
+                );
+
+        const x =
+            padding.left +
+            plotW *
+            index /
+            Math.max(
+                rows.length - 1,
+                1
+            );
+
+        const sequence =
+            rows[index].sequence;
+
+        ctx.fillText(
+            String(sequence),
+            x,
+            h - 14
+        );
+
+    }
+
+
+    // Data line
+
+    ctx.strokeStyle = "#35c7f4";
+
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+
+
+    rows.forEach(
+        (row, index) => {
+
+            const value =
+                number(
+                    row[parameter.key]
+                );
+
+            if (value === null) {
+                return;
+            }
+
+            const x =
+                padding.left +
+                plotW *
+                index /
+                Math.max(
+                    rows.length - 1,
+                    1
+                );
+
+            const y =
+                padding.top +
+                plotH *
+                (max - value) /
+                (max - min);
+
+
+            if (index === 0) {
+
+                ctx.moveTo(
+                    x,
+                    y
+                );
+
+            }
+            else {
+
+                ctx.lineTo(
+                    x,
+                    y
+                );
+
+            }
+
+        }
+    );
+
+
+    ctx.stroke();
+
+
+    // Latest point
+
+    const lastIndex =
+        rows.length - 1;
+
+    const lastValue =
+        number(
+            rows[lastIndex][parameter.key]
+        );
+
+    if (lastValue !== null) {
+
+        const x =
+            padding.left +
+            plotW *
+            lastIndex /
+            Math.max(
+                rows.length - 1,
+                1
+            );
+
+        const y =
+            padding.top +
+            plotH *
+            (max - lastValue) /
+            (max - min);
+
+        ctx.fillStyle = "#55e6b2";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            x,
+            y,
+            4,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    }
+
+}
+
+
+function createCharts(rows) {
+
+    const container =
+        document.getElementById(
+            "charts"
+        );
+
+    container.innerHTML = "";
+
+
+    if (!rows.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                No MQTT observations are available yet.
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    parameters.forEach(
+        parameter => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "chart-card";
+
+
+            const title =
+                document.createElement(
+                    "div"
+                );
+
+            title.className =
+                "chart-title";
+
+
+            title.innerHTML = `
+                <h3>${parameter.title}</h3>
+                <span>${parameter.key}${parameter.unit ? " · " + parameter.unit : ""}</span>
+            `;
+
+
+            const canvas =
+                document.createElement(
+                    "canvas"
+                );
+
+
+            card.appendChild(title);
+
+            card.appendChild(canvas);
+
+            container.appendChild(card);
+
+
+            drawChart(
+                canvas,
+                rows,
+                parameter
+            );
+
+        }
+    );
+
+}
+
+
+async function loadData() {
+
+    const river =
+        document.getElementById(
+            "river"
+        ).value;
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/mqtt/data/${river}`,
+                {
+                    cache: "no-store"
+                }
+            );
+
+
+        if (!response.ok) {
+            throw new Error(
+                `HTTP ${response.status}`
+            );
+        }
+
+
+        const data =
+            await response.json();
+
+
+        const rows =
+            data.rows || [];
+
+
+        document.getElementById(
+            "observation-count"
+        ).textContent =
+            rows.length;
+
+
+        document.getElementById(
+            "latest-sequence"
+        ).textContent =
+            rows.length
+                ? rows[rows.length - 1].sequence
+                : "--";
+
+
+        document.getElementById(
+            "latest-time"
+        ).textContent =
+            rows.length
+                ? new Date(
+                    rows[rows.length - 1].timestamp
+                ).toLocaleTimeString()
+                : "--";
+
+
+        document.getElementById(
+            "status-text"
+        ).textContent =
+            rows.length
+                ? `${data.river} MQTT stream active`
+                : `${data.river} MQTT stream waiting`;
+
+
+        document.getElementById(
+            "status-dot"
+        ).className =
+            rows.length
+                ? "dot active"
+                : "dot";
+
+
+        createCharts(rows);
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "status-text"
+        ).textContent =
+            "Unable to read MQTT data";
+
+        document.getElementById(
+            "status-dot"
+        ).className =
+            "dot";
+
+        document.getElementById(
+            "charts"
+        ).innerHTML = `
+            <div class="empty">
+                Could not load MQTT telemetry.
+                <br>
+                <small>${error.message}</small>
+            </div>
+        `;
+
+    }
+
+}
+
+
+// Refresh while the MQTT stream is running.
+loadData();
+
+setInterval(
+    loadData,
+    2000
+);
+
+
+window.addEventListener(
+    "resize",
+    loadData
+);
+
+</script>
+
+</body>
+
+</html>

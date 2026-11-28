@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="static/pages-adapter.js"></script>
+
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        http-equiv="Cache-Control"
+        content="no-cache, no-store, must-revalidate"
+    >
+
+    <title>AquaTwin</title>
+
+    <link
+        rel="stylesheet"
+        href="static/style.css?v=3"
+    >
+
+<style>
+
+        /* =====================================================
+           PAGE NAVIGATION
+           ===================================================== */
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-left: auto;
+        }
+
+        .nav-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9px 14px;
+            border-radius: 9px;
+            text-decoration: none !important;
+            color: #9fb3cc !important;
+            background: rgba(255,255,255,0.035);
+            border: 1px solid rgba(255,255,255,0.10);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .nav-button:hover {
+            color: #38bdf8 !important;
+            background: rgba(56,189,248,0.08);
+            border-color: rgba(56,189,248,0.30);
+        }
+
+        .nav-button.active {
+            color: #38bdf8 !important;
+            background: rgba(56,189,248,0.12);
+            border-color: rgba(56,189,248,0.38);
+            box-shadow: 0 0 12px rgba(56,189,248,0.08);
+        }
+
+        @media (max-width: 1100px) {
+            .nav-buttons {
+                width: 100%;
+                justify-content: flex-start;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .nav-button {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+
+        </style>
+
+
+<style id="imc-home-theme">
+
+/* ============================================================
+   AQUATWIN — IMC-INSPIRED VISUAL SYSTEM
+   Premium dark technology / exhibition aesthetic
+   ============================================================ */
+:root {
+    --imc-bg: #030812;
+    --imc-bg-2: #071321;
+    --imc-panel: rgba(8, 20, 37, 0.80);
+    --imc-panel-strong: rgba(10, 25, 45, 0.94);
+    --imc-border: rgba(83, 178, 255, 0.18);
+    --imc-border-bright: rgba(68, 201, 255, 0.42);
+    --imc-cyan: #28c7ff;
+    --imc-blue: #3182ff;
+    --imc-purple: #8a5cff;
+    --imc-text: #f4f8ff;
+    --imc-muted: #8da4c2;
+}
+
+body {
+    background:
+        radial-gradient(circle at 7% 5%, rgba(30,128,255,.14), transparent 26%),
+        radial-gradient(circle at 91% 12%, rgba(111,76,255,.12), transparent 25%),
+        radial-gradient(circle at 50% 100%, rgba(0,195,255,.06), transparent 32%),
+        linear-gradient(135deg, var(--imc-bg), var(--imc-bg-2) 55%, #02060d);
+    color: var(--imc-text);
+}
+
+/* subtle futuristic background rings */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(40,199,255,.08);
+}
+body::before {
+    width: 560px;
+    height: 560px;
+    right: -250px;
+    top: 70px;
+    box-shadow: 0 0 100px rgba(49,130,255,.07);
+}
+body::after {
+    width: 320px;
+    height: 320px;
+    left: -180px;
+    bottom: 80px;
+    box-shadow: 0 0 80px rgba(138,92,255,.07);
+}
+
+/* shared navigation */
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 6px;
+    border: 1px solid rgba(82,170,255,.12);
+    border-radius: 14px;
+    background: rgba(2,9,18,.58);
+    backdrop-filter: blur(16px);
+}
+
+.nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border-radius: 9px;
+    text-decoration: none !important;
+    color: #91a9c7 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .2s ease;
+}
+
+.nav-button:hover {
+    color: #fff !important;
+    background: rgba(40,199,255,.07) !important;
+    border-color: rgba(40,199,255,.24) !important;
+}
+
+.nav-button.active {
+    color: #dff8ff !important;
+    background: linear-gradient(135deg,rgba(40,199,255,.17),rgba(49,130,255,.10)) !important;
+    border-color: rgba(40,199,255,.38) !important;
+    box-shadow: 0 0 22px rgba(40,199,255,.10);
+}
+
+/* premium glass surfaces */
+.panel,
+.card,
+.metric-card,
+.section,
+.control-panel,
+.control-card,
+.chart-card,
+.summary-card,
+.status-card,
+.table-card {
+    background:
+        linear-gradient(145deg,rgba(11,29,50,.88),rgba(4,13,25,.82)) !important;
+    border-color: var(--imc-border) !important;
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.24),
+        inset 0 1px 0 rgba(255,255,255,.035);
+    backdrop-filter: blur(16px);
+}
+
+/* cyan edge highlight */
+.panel,
+.card,
+.metric-card,
+.chart-card,
+.summary-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.panel::before,
+.card::before,
+.metric-card::before,
+.chart-card::before,
+.summary-card::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 0;
+    width: 170px;
+    height: 1px;
+    background: linear-gradient(90deg,var(--imc-cyan),transparent);
+    box-shadow: 0 0 16px rgba(40,199,255,.45);
+}
+
+/* headings */
+h1, h2, h3 {
+    color: #f4f8ff !important;
+}
+
+h1 {
+    text-shadow: 0 0 35px rgba(49,130,255,.10);
+}
+
+.section-title,
+.panel-title {
+    font-weight: 800 !important;
+    letter-spacing: .2px;
+}
+
+/* cyan data accents */
+.metric-value,
+.value,
+.stat-value {
+    color: #f7fbff !important;
+    text-shadow: 0 0 18px rgba(40,199,255,.12);
+}
+
+.metric-label,
+.label {
+    color: #80a2c8 !important;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+.muted,
+.subtitle,
+.description {
+    color: var(--imc-muted) !important;
+}
+
+/* buttons */
+button,
+.btn,
+.action-button,
+.load-button {
+    border-radius: 10px !important;
+    border-color: rgba(75,168,255,.25) !important;
+    transition: .2s ease;
+}
+
+button:hover,
+.btn:hover,
+.action-button:hover,
+.load-button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(40,199,255,.45) !important;
+    box-shadow: 0 8px 28px rgba(20,115,255,.18);
+}
+
+/* selects */
+select {
+    background: #071522 !important;
+    color: #eaf7ff !important;
+    border-color: rgba(75,168,255,.22) !important;
+}
+
+/* glowing status indicators */
+.status-dot,
+.dot {
+    box-shadow: 0 0 10px var(--imc-cyan) !important;
+}
+
+/* tables */
+table th {
+    background: rgba(20,67,110,.22) !important;
+    color: #89b8e5 !important;
+}
+table td,
+table th {
+    border-color: rgba(255,255,255,.055) !important;
+}
+
+/* scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #030812;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(49,130,255,.30);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(40,199,255,.48);
+}
+
+@media (max-width: 900px) {
+    .nav-buttons {
+        width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+}
+
+/* Home hero */
+header {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 25px !important;
+    border-bottom: 1px solid rgba(90,170,255,.13);
+}
+
+header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 230px;
+    height: 2px;
+    background: linear-gradient(90deg,var(--imc-cyan),var(--imc-blue),transparent);
+    box-shadow: 0 0 18px rgba(40,199,255,.55);
+}
+
+.header-left h1 {
+    font-size: clamp(36px,4.5vw,58px) !important;
+    letter-spacing: -2px;
+    font-weight: 800 !important;
+    background: linear-gradient(90deg,#fff,#d8f6ff 42%,#6bcfff 72%,#9d83ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+}
+
+.header-left p {
+    color: var(--imc-muted) !important;
+}
+
+.system-status {
+    border-color: rgba(40,199,255,.22) !important;
+    background: rgba(40,199,255,.06) !important;
+    box-shadow: 0 0 25px rgba(40,199,255,.06);
+}
+
+.nav-buttons {
+    position: relative;
+    z-index: 2;
+}
+
+/* Main dashboard controls */
+.controls,
+.control-bar,
+.toolbar {
+    background: rgba(5,15,28,.72) !important;
+    border-color: var(--imc-border) !important;
+    backdrop-filter: blur(14px);
+    border-radius: 18px !important;
+}
+
+/* Digital Twin section */
+.digital-twin-title,
+.section-heading {
+    letter-spacing: -.3px;
+}
+
+.metric-card {
+    border-radius: 15px !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--imc-border-bright) !important;
+    box-shadow: 0 16px 40px rgba(0,0,0,.28),0 0 28px rgba(40,199,255,.07);
+}
+
+/* charts */
+canvas {
+    filter: drop-shadow(0 0 10px rgba(40,199,255,.05));
+}
+
+/* status panels */
+.status-card,
+.anomaly-card,
+.security-card {
+    border-radius: 17px !important;
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+    .header-left h1 {
+        font-size: 40px !important;
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <div class="header-left">
+
+            <div class="brand-row">
+
+                <div class="brand-icon">
+                    W
+                </div>
+
+                <div>
+
+                    <h1>
+                        AquaTwin
+                    </h1>
+
+                    <p>
+                        Secure Semantic Water Quality Management System
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="dot"></span>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    
+        <nav class="nav-buttons">
+            <a href="index.html" class="nav-button active">Digital Twin</a>
+            <a href="semantic.html" class="nav-button">Semantic Communication</a>
+            <a href="mqtt.html" class="nav-button">MQTT Telemetry</a>
+            <a href="security.html" class="nav-button">Security Demo</a>
+        </nav>
+
+</header>
+
+
+    <!-- =====================================================
+         CONTROLS
+         ===================================================== -->
+
+    <section class="controls">
+
+
+        <div class="river-selector">
+
+            <label for="river">
+                River
+            </label>
+
+            <select id="river">
+
+                <option value="han">
+                    Han River
+                </option>
+
+                <option value="jin">
+                    Jin River
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            id="btn-twin"
+            onclick="runTwin()"
+        >
+            ▶ Run Digital Twin
+        </button>
+
+
+        <button
+            id="btn-anomaly"
+            onclick="runAnomaly()"
+        >
+            ⚠ Run Anomaly Detection
+        </button>
+
+
+        <button
+            id="btn-security"
+            onclick="runSecurity()"
+        >
+            🛡 Run Security
+        </button>
+
+
+        <button
+            id="btn-start-mqtt"
+            onclick="startMQTT()"
+        >
+            📡 Start MQTT
+        </button>
+
+
+        <button
+            id="btn-stop-mqtt"
+            onclick="stopMQTT()"
+        >
+            ■ Stop MQTT
+        </button>
+
+
+        <button
+            onclick="resetDashboard()"
+        >
+            ↻ Refresh
+        </button>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         MQTT STATUS
+         ===================================================== -->
+
+    <div class="mqtt-status-panel">
+
+        <div>
+
+            <strong>
+                MQTT Stream
+            </strong>
+
+            <span
+                id="mqtt-status"
+                class="status-stopped"
+            >
+                Checking...
+            </span>
+
+        </div>
+
+
+        <div
+            id="selected-river"
+            class="selected-river"
+        >
+            HAN RIVER
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DIGITAL TWIN
+         ===================================================== -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Digital Twin State
+                </h2>
+
+                <p id="twin-meta">
+                    Waiting for live telemetry...
+                </p>
+
+            </div>
+
+            <div
+                id="sequence-badge"
+                class="sequence-badge"
+            >
+                SEQ --
+            </div>
+
+        </div>
+
+
+        <div
+            id="state"
+            class="state-grid"
+        >
+
+            <div class="empty">
+                Waiting for Digital Twin data...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ANOMALY + SECURITY
+         ===================================================== -->
+
+    <section class="two-column">
+
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                <span class="panel-icon warning">
+                    ⚠
+                </span>
+
+                <div>
+
+                    <h2>
+                        Anomaly Detection
+                    </h2>
+
+                    <p>
+                        Residual-based water quality monitoring
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="anomaly">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                <span class="panel-icon shield">
+                    🛡
+                </span>
+
+                <div>
+
+                    <h2>
+                        Security Monitor
+                    </h2>
+
+                    <p>
+                        Isolation Forest + Temporal GRU
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="security">
+                Loading...
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         ARCHITECTURE
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon architecture-icon">
+                ◈
+            </span>
+
+            <div>
+
+                <h2>
+                    System Architecture
+                </h2>
+
+                <p>
+                    End-to-end Digital Twin pipeline
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="architecture">
+
+            <div class="architecture-node">
+                🌊 Water Environment
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                📡 Sensor / Dataset
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                📨 MQTT
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🧠 Digital Twin
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🔮 Forecast
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🛡 Security
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROCESS STATUS
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon">
+                ⚙
+            </span>
+
+            <div>
+
+                <h2>
+                    Process Status
+                </h2>
+
+                <p>
+                    Dashboard-controlled services
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="process-status"
+            class="process-grid"
+        >
+            Loading...
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SYSTEM LOG
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon">
+                ▣
+            </span>
+
+            <div>
+
+                <h2>
+                    System Log
+                </h2>
+
+                <p>
+                    Dashboard activity
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <pre id="log">Dashboard ready.</pre>
+
+    </section>
+
+
+</div>
+
+
+<script>
+
+
+// ==========================================================
+// GLOBALS
+// ==========================================================
+
+const parameters = [
+
+    "WT",
+    "pH",
+    "DO",
+    "CODMn",
+    "NH3-N",
+    "TP",
+    "TN",
+    "EC",
+    "Turbidity"
+
+];
+
+
+let liveTwinData = null;
+
+let refreshInProgress = false;
+
+let dashboardPaused = false;
+
+
+// ==========================================================
+// LOG
+// ==========================================================
+
+function log(message) {
+
+    const element =
+        document.getElementById("log");
+
+    const time =
+        new Date().toLocaleTimeString();
+
+    element.textContent =
+        `[${time}] ${message}\n` +
+        element.textContent;
+
+}
+
+
+// ==========================================================
+// FETCH
+// ==========================================================
+
+async function fetchJSON(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                cache: "no-store",
+                ...options
+            }
+        );
+
+    const text =
+        await response.text();
+
+    let data;
+
+    try {
+
+        data = JSON.parse(text);
+
+    }
+
+    catch {
+
+        throw new Error(
+            `Invalid server response (${response.status})`
+        );
+
+    }
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.message ||
+            `HTTP ${response.status}`
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+// ==========================================================
+// BUTTON STATE
+// ==========================================================
+
+function setButtonState(
+    id,
+    state
+) {
+
+    const button =
+        document.getElementById(id);
+
+    if (!button) {
+        return;
+    }
+
+    button.classList.remove(
+        "button-running",
+        "button-success",
+        "button-error"
+    );
+
+
+    if (state === "running") {
+
+        button.classList.add(
+            "button-running"
+        );
+
+    }
+
+
+    if (state === "success") {
+
+        button.classList.add(
+            "button-success"
+        );
+
+    }
+
+
+    if (state === "error") {
+
+        button.classList.add(
+            "button-error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// LIVE TWIN
+// ==========================================================
+
+async function loadLiveTwinData() {
+
+    const river =
+        document.getElementById(
+            "river"
+        ).value;
+
+
+    try {
+
+        const data =
+            await fetchJSON(
+                `/api/live-state/${river}`
+            );
+
+
+        if (
+            data.status ===
+            "temporarily_unavailable"
+        ) {
+
+            return;
+
+        }
+
+
+        liveTwinData = data;
+
+
+        displayState(data);
+
+        displayAnomaly(data);
+
+        displaySecurity(data);
+
+
+        document.getElementById(
+            "selected-river"
+        ).textContent =
+            `${river.toUpperCase()} RIVER`;
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `Live Twin request failed: ${error.message}`
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// STATE DISPLAY
+// ==========================================================
+
+function displayState(data) {
+
+    const container =
+        document.getElementById(
+            "state"
+        );
+
+    const meta =
+        document.getElementById(
+            "twin-meta"
+        );
+
+    const sequenceBadge =
+        document.getElementById(
+            "sequence-badge"
+        );
+
+
+    if (
+        !data ||
+        data.status === "not_available"
+    ) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Live Digital Twin state not available.
+            </div>
+        `;
+
+        meta.textContent =
+            "Waiting for live telemetry...";
+
+        return;
+
+    }
+
+
+    const current =
+        data.current_state || {};
+
+    const forecast =
+        data.forecast || {};
+
+
+    container.innerHTML = "";
+
+
+    parameters.forEach(
+        parameter => {
+
+            const currentValue =
+                current[parameter];
+
+            const forecastData =
+                forecast[parameter] || {};
+
+            const predictedValue =
+                forecastData.predicted_value;
+
+            const model =
+                forecastData.model || "--";
+
+            const difference =
+                forecastData.difference;
+
+
+            let differenceText =
+                "--";
+
+
+            if (
+                difference !== undefined &&
+                difference !== null
+            ) {
+
+                const number =
+                    Number(difference);
+
+                differenceText =
+                    (
+                        number >= 0
+                        ? "+"
+                        : ""
+                    ) +
+                    number.toFixed(3);
+
+            }
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "metric";
+
+
+            card.innerHTML = `
+
+                <div class="metric-header">
+
+                    <div class="metric-name">
+                        ${parameter}
+                    </div>
+
+                    <div class="metric-dot"></div>
+
+                </div>
+
+
+                <div class="metric-row">
+
+                    <span>
+                        Current
+                    </span>
+
+                    <strong>
+                        ${
+                            currentValue !== undefined
+                            ? Number(
+                                currentValue
+                              ).toFixed(3)
+                            : "--"
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-row forecast-row">
+
+                    <span>
+                        Forecast
+                    </span>
+
+                    <strong class="forecast-value">
+                        ${
+                            predictedValue !== undefined
+                            ? Number(
+                                predictedValue
+                              ).toFixed(3)
+                            : "--"
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-footer">
+
+                    <span>
+                        ${model}
+                    </span>
+
+                    <span>
+                        Δ ${differenceText}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+
+    const dataset =
+        data.dataset || "Unknown";
+
+    const sequence =
+        data.sequence !== undefined
+        ? data.sequence
+        : "--";
+
+    const updated =
+        data.updated_at
+        ? new Date(
+            data.updated_at
+          ).toLocaleTimeString()
+        : "--";
+
+
+    meta.textContent =
+        `${dataset} River  •  Sequence ${sequence}  •  Updated ${updated}`;
+
+
+    sequenceBadge.textContent =
+        `SEQ ${sequence}`;
+
+}
+
+
+// ==========================================================
+// ANOMALY
+// ==========================================================
+
+function displayAnomaly(data) {
+
+    const anomaly =
+        data.anomaly || {};
+
+    const status =
+        anomaly.status || "UNKNOWN";
+
+    const anomalousParameters =
+        anomaly.anomalous_parameters || [];
+
+
+    const isNormal =
+        status === "NORMAL";
+
+
+    const statusClass =
+        isNormal
+        ? "status-good"
+        : "status-danger";
+
+
+    document.getElementById(
+        "anomaly"
+    ).innerHTML = `
+
+        <div class="result-status ${statusClass}">
+
+            ${
+                isNormal
+                ? "✓"
+                : "⚠"
+            }
+
+            ${status}
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Anomalous Parameters
+            </span>
+
+            <strong>
+
+                ${
+                    anomalousParameters.length
+                    ? anomalousParameters.join(", ")
+                    : "None"
+                }
+
+            </strong>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================================
+// SECURITY
+// ==========================================================
+
+function displaySecurity(data) {
+
+    const security =
+        data.security || {};
+
+
+    const decision =
+        security.decision || "UNKNOWN";
+
+    const detector =
+        security.detector || "NONE";
+
+
+    const isolationForest =
+        security.isolation_forest || {};
+
+    const temporalGRU =
+        security.temporal_gru || {};
+
+
+    const decisionClass =
+        decision === "ACCEPT"
+        ? "status-good"
+        : "status-danger";
+
+
+    const ifStatus =
+        isolationForest.alert
+        ? "ALERT"
+        : "NORMAL";
+
+
+    const gruStatus =
+        temporalGRU.alert
+        ? "ALERT"
+        : "NORMAL";
+
+
+    const ifClass =
+        isolationForest.alert
+        ? "status-danger-text"
+        : "status-good-text";
+
+
+    const gruClass =
+        temporalGRU.alert
+        ? "status-danger-text"
+        : "status-good-text";
+
+
+    document.getElementById(
+        "security"
+    ).innerHTML = `
+
+        <div class="result-status ${decisionClass}">
+
+            ${
+                decision === "ACCEPT"
+                ? "✓"
+                : "⚠"
+            }
+
+            ${decision}
+
+        </div>
+
+
+        <div class="security-grid">
+
+
+            <div class="security-item">
+
+                <span>
+                    Detector
+                </span>
+
+                <strong>
+                    ${detector}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Isolation Forest
+                </span>
+
+                <strong class="${ifClass}">
+                    ${ifStatus}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Temporal GRU
+                </span>
+
+                <strong class="${gruClass}">
+                    ${gruStatus}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    GRU Score
+                </span>
+
+                <strong>
+                    ${
+                        temporalGRU.score !== undefined
+                        ? Number(
+                            temporalGRU.score
+                          ).toFixed(6)
+                        : "--"
+                    }
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Threshold
+                </span>
+
+                <strong>
+                    ${
+                        temporalGRU.threshold !== undefined
+                        ? Number(
+                            temporalGRU.threshold
+                          ).toFixed(6)
+                        : "--"
+                    }
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================================
+// RUN PROGRAM
+// ==========================================================
+
+async function runEndpoint(
+    endpoint,
+    message,
+    buttonId
+) {
+
+    log(message);
+
+    setButtonState(
+        buttonId,
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                endpoint,
+                {
+                    method: "POST"
+                }
+            );
+
+
+        if (result.success === false) {
+
+            throw new Error(
+                result.message ||
+                "Process failed."
+            );
+
+        }
+
+
+        log(
+            `✓ ${
+                result.message ||
+                "Process started."
+            }`
+        );
+
+
+        setButtonState(
+            buttonId,
+            "success"
+        );
+
+
+        setTimeout(
+            () => {
+                setButtonState(
+                    buttonId,
+                    null
+                );
+            },
+            2500
+        );
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ ${error.message}`
+        );
+
+
+        setButtonState(
+            buttonId,
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// BUTTON ACTIONS
+// ==========================================================
+
+function runTwin() {
+
+    runEndpoint(
+        "/api/run/twin",
+        "Starting Digital Twin...",
+        "btn-twin"
+    );
+
+}
+
+
+function runAnomaly() {
+
+    runEndpoint(
+        "/api/run/anomaly",
+        "Starting anomaly detection...",
+        "btn-anomaly"
+    );
+
+}
+
+
+function runSecurity() {
+
+    runEndpoint(
+        "/api/run/security",
+        "Starting security engine...",
+        "btn-security"
+    );
+
+}
+
+
+async function runSemantic() {
+
+    await runEndpoint(
+        "/api/run/semantic",
+        "Starting semantic analysis...",
+        "btn-semantic"
+    );
+
+    // Only load semantic results after the user clicks
+    // Run Semantic Analysis.
+    await loadSemantic();
+
+}
+
+
+// ==========================================================
+// MQTT START
+// ==========================================================
+
+async function startMQTT() {
+
+    dashboardPaused = false;
+
+    log(
+        "Starting Digital Twin bridge, then MQTT publisher..."
+    );
+
+
+    setButtonState(
+        "btn-start-mqtt",
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                "/api/mqtt/start",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        if (result.success === false) {
+
+            throw new Error(
+                result.message ||
+                "MQTT failed to start."
+            );
+
+        }
+
+
+        log(
+            `✓ ${result.message}`
+        );
+
+
+        setButtonState(
+            "btn-start-mqtt",
+            "success"
+        );
+
+
+        updateMQTTStatus();
+
+        updateProcessStatus();
+
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ MQTT start failed: ${error.message}`
+        );
+
+
+        setButtonState(
+            "btn-start-mqtt",
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// MQTT STOP
+// ==========================================================
+
+async function stopMQTT() {
+
+    log(
+        "Stopping MQTT publisher and Digital Twin bridge..."
+    );
+
+
+    setButtonState(
+        "btn-stop-mqtt",
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                "/api/mqtt/stop",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        log(
+            `✓ ${result.message}`
+        );
+
+
+        setButtonState(
+            "btn-stop-mqtt",
+            "success"
+        );
+
+
+        updateMQTTStatus();
+
+        updateProcessStatus();
+
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ MQTT stop failed: ${error.message}`
+        );
+
+
+        setButtonState(
+            "btn-stop-mqtt",
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// MQTT STATUS
+// ==========================================================
+
+async function updateMQTTStatus() {
+
+    try {
+
+        const data =
+            await fetchJSON(
+                "/api/mqtt/status"
+            );
+
+
+        const element =
+            document.getElementById(
+                "mqtt-status"
+            );
+
+
+        if (
+            data.publisher_running &&
+            data.bridge_running
+        ) {
+
+            element.textContent =
+                "● MQTT + DIGITAL TWIN RUNNING";
+
+            element.className =
+                "status-running";
+
+        }
+
+        else if (
+            data.publisher_running
+        ) {
+
+            element.textContent =
+                "● MQTT RUNNING / BRIDGE STOPPED";
+
+            element.className =
+                "status-warning";
+
+        }
+
+        else if (
+            data.bridge_running
+        ) {
+
+            element.textContent =
+                "● BRIDGE RUNNING / MQTT STOPPED";
+
+            element.className =
+                "status-warning";
+
+        }
+
+        else {
+
+            element.textContent =
+                "○ STOPPED";
+
+            element.className =
+                "status-stopped";
+
+        }
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "mqtt-status"
+        ).textContent =
+            "● ERROR";
+
+    }
+
+}
+
+
+// ==========================================================
+// PROCESS STATUS
+// ==========================================================
+
+async function updateProcessStatus() {
+
+    try {
+
+        const data =
+            await fetchJSON(
+                "/api/processes"
+            );
+
+
+        const names = {
+
+            twin:
+                "Digital Twin",
+
+            anomaly:
+                "Anomaly Engine",
+
+            security:
+                "Security Engine",
+
+            mqtt_publisher:
+                "MQTT Publisher",
+
+            mqtt_twin_bridge:
+                "MQTT Twin Bridge"
+
+        };
+
+
+        const container =
+            document.getElementById(
+                "process-status"
+            );
+
+
+        container.innerHTML = "";
+
+
+        Object.entries(names).forEach(
+            ([key, name]) => {
+
+                const info =
+                    data[key] || {};
+
+                const running =
+                    Boolean(info.running);
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "process-item";
+
+
+                card.innerHTML = `
+
+                    <span>
+                        ${name}
+                    </span>
+
+                    <strong class="${
+                        running
+                        ? "status-good-text"
+                        : "process-ready"
+                    }">
+
+                        ${
+                            running
+                            ? "RUNNING"
+                            : "READY"
+                        }
+
+                    </strong>
+
+                `;
+
+
+                container.appendChild(card);
+
+            }
+        );
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "process-status"
+        ).textContent =
+            "Process status unavailable.";
+
+    }
+
+}
+
+
+// ==========================================================
+// RESET DASHBOARD DISPLAY
+// ==========================================================
+
+function resetDashboard() {
+    dashboardPaused = true;
+
+    // Reset Digital Twin state cards to zero while preserving
+    // the existing dashboard design and card structure.
+
+    const container =
+        document.getElementById("state");
+
+    container.innerHTML = "";
+
+    parameters.forEach(
+        parameter => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "metric";
+
+            card.innerHTML = `
+
+                <div class="metric-header">
+
+                    <div class="metric-name">
+                        ${parameter}
+                    </div>
+
+                    <div class="metric-dot"></div>
+
+                </div>
+
+                <div class="metric-row">
+
+                    <span>
+                        Current
+                    </span>
+
+                    <strong>
+                        0.000
+                    </strong>
+
+                </div>
+
+                <div class="metric-row forecast-row">
+
+                    <span>
+                        Forecast
+                    </span>
+
+                    <strong class="forecast-value">
+                        0.000
+                    </strong>
+
+                </div>
+
+                <div class="metric-footer">
+
+                    <span>
+                        --
+                    </span>
+
+                    <span>
+                        Δ 0.000
+                    </span>
+
+                </div>
+
+            `;
+
+            container.appendChild(card);
+
+        }
+    );
+
+
+    document.getElementById(
+        "twin-meta"
+    ).textContent =
+        "Dashboard reset. Waiting for live telemetry...";
+
+
+    document.getElementById(
+        "sequence-badge"
+    ).textContent =
+        "SEQ 0";
+
+
+    // Reset anomaly panel.
+    document.getElementById(
+        "anomaly"
+    ).innerHTML = `
+
+        <div class="result-status status-good">
+            ✓ NORMAL
+        </div>
+
+        <div class="info-row">
+
+            <span>
+                Anomalous Parameters
+            </span>
+
+            <strong>
+                None
+            </strong>
+
+        </div>
+
+    `;
+
+
+    // Reset security panel.
+    document.getElementById(
+        "security"
+    ).innerHTML = `
+
+        <div class="result-status status-good">
+            ✓ ACCEPT
+        </div>
+
+        <div class="security-grid">
+
+            <div class="security-item">
+                <span>Detector</span>
+                <strong>NONE</strong>
+            </div>
+
+            <div class="security-item">
+                <span>Isolation Forest</span>
+                <strong class="status-good-text">
+                    NORMAL
+                </strong>
+            </div>
+
+            <div class="security-item">
+                <span>Temporal GRU</span>
+                <strong class="status-good-text">
+                    NORMAL
+                </strong>
+            </div>
+
+            <div class="security-item">
+                <span>GRU Score</span>
+                <strong>0.000000</strong>
+            </div>
+
+            <div class="security-item">
+                <span>Threshold</span>
+                <strong>0.000000</strong>
+            </div>
+
+        </div>
+
+    `;
+
+
+    log(
+        "Dashboard display reset to zero."
+    );
+
+}
+
+
+// ==========================================================
+// REFRESH
+// ==========================================================
+
+async function refreshAll() {
+
+    if (refreshInProgress) {
+        return;
+    }
+
+
+    refreshInProgress = true;
+
+
+    try {
+
+        if (!dashboardPaused) {
+            await loadLiveTwinData();
+        }
+
+        await updateMQTTStatus();
+
+        await updateProcessStatus();
+
+    }
+
+    finally {
+
+        refreshInProgress = false;
+
+    }
+
+}
+
+
+// ==========================================================
+// RIVER CHANGE
+// ==========================================================
+
+document
+    .getElementById("river")
+    .addEventListener(
+        "change",
+        () => {
+
+            const river =
+                document.getElementById(
+                    "river"
+                ).value;
+
+            log(
+                `Switched to ${
+                    river.toUpperCase()
+                } River`
+            );
+
+            refreshAll();
+
+        }
+    );
+
+
+// ==========================================================
+// INITIAL
+// ==========================================================
+
+refreshAll();
+
+
+// ==========================================================
+// LIVE REFRESH
+// ==========================================================
+
+setInterval(
+    refreshAll,
+    2000
+);
+
+
+</script>
+
+</body>
+
+</html>

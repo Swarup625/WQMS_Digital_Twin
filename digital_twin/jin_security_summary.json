@@ -1,0 +1,13 @@
+{
+    "dataset": "Jin",
+    "total_rows": 300,
+    "security_suspicion_count": 1,
+    "security_suspicion_percentage": 0.3333333333333333,
+    "environmental_event_count": 0,
+    "environmental_anomaly_count": 1,
+    "status_distribution": {
+        "NORMAL": 298,
+        "SECURITY_SUSPICION": 1,
+        "ENVIRONMENTAL_ANOMALY": 1
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "dataset": "Jin",
+    "task": "DO_FORECASTING",
+    "semantic_parameters": [
+        "DO",
+        "WT",
+        "TN",
+        "pH",
+        "EC"
+    ],
+    "parameter_ids": [
+        3,
+        1,
+        7,
+        2,
+        8
+    ],
+    "encoded_payload_hex": "0503010702086960d440f71cb441fd884140b61fde403b451a43",
+    "encoded_payload_bytes": 26,
+    "decoded_data": {
+        "DO": 6.636768817901611,
+        "WT": 22.514142990112305,
+        "TN": 3.0239861011505127,
+        "pH": 6.941370964050293,
+        "EC": 154.2704315185547
+    }
+}

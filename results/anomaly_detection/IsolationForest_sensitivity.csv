@@ -1,0 +1,9 @@
+River,Contamination,Anomaly_Count,Anomaly_Percentage
+Han River,0.01,0,0.0
+Han River,0.02,0,0.0
+Han River,0.05,2,0.1834862385321101
+Han River,0.1,11,1.0091743119266057
+Jin River,0.01,10,1.0101010101010102
+Jin River,0.02,18,1.8181818181818181
+Jin River,0.05,45,4.545454545454546
+Jin River,0.1,121,12.222222222222221

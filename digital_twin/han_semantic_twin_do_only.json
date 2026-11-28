@@ -1,0 +1,75 @@
+{
+    "system": {
+        "name": "AquaTwin-Secure",
+        "module": "Semantic Digital Twin",
+        "version": "1.0"
+    },
+    "dataset": "Han",
+    "timestamp": "2026-09-29T22:11:03.585891",
+    "semantic_layer": {
+        "task": "Water Quality Forecasting",
+        "feature_ranking": [
+            "DO",
+            "NH3-N",
+            "pH",
+            "WT",
+            "CODMn",
+            "TP",
+            "TN",
+            "EC",
+            "Turbidity"
+        ],
+        "semantic_configuration": "DO-only",
+        "selected_parameters": [
+            "DO"
+        ],
+        "total_parameters": 9,
+        "transmitted_parameters": 1,
+        "payload_reduction_percent": 88.89
+    },
+    "current_state": {
+        "WT": 21.32619048,
+        "pH": 8.082857143,
+        "DO": 8.084114286,
+        "CODMn": 2.236514069,
+        "NH3-N": 0.051718571,
+        "TP": 0.041192857,
+        "TN": 1.488557143,
+        "EC": 357.6051613,
+        "Turbidity": 21.06819264
+    },
+    "predicted_state": {
+        "WT": 21.32619048,
+        "pH": 8.120702743530273,
+        "DO": 8.084114286,
+        "CODMn": 2.313215494155884,
+        "NH3-N": 0.051718571,
+        "TP": 0.0400001481175422,
+        "TN": 1.488557143,
+        "EC": 355.4454345703125,
+        "Turbidity": 21.06819264
+    },
+    "semantic_payload": {
+        "DO": {
+            "current": 8.084114286,
+            "predicted": 8.084114286,
+            "change": 0.0
+        }
+    },
+    "anomaly_state": {
+        "status": "NORMAL",
+        "score": 0.316423680601933,
+        "anomalous_parameters": []
+    },
+    "security_state": {
+        "decision": "ACCEPT",
+        "detector_source": "NONE",
+        "isolation_forest_flag": 0,
+        "temporal_gru_flag": 0
+    },
+    "decision": {
+        "anomaly_status": "NORMAL",
+        "security_status": "ACCEPT",
+        "twin_status": "SYNCHRONIZED"
+    }
+}

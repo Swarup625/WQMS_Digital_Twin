@@ -1,0 +1,18 @@
+{
+    "payload": {
+        "dataset": "Jin",
+        "task": "DO_FORECASTING",
+        "semantic_data": {
+            "DO": 6.636769,
+            "WT": 22.514143,
+            "TN": 3.023986,
+            "pH": 6.941371,
+            "EC": 154.270427
+        }
+    },
+    "payload_analysis": {
+        "original_bytes": 144,
+        "semantic_bytes": 132,
+        "byte_reduction_percent": 8.33
+    }
+}

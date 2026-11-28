@@ -1,0 +1,23 @@
+{
+    "architecture": "Isolation Forest + Temporal GRU",
+    "parameters": [
+        "WT",
+        "pH",
+        "DO",
+        "CODMn",
+        "NH3-N",
+        "TP",
+        "TN",
+        "EC",
+        "Turbidity"
+    ],
+    "sequence_length": 12,
+    "isolation_forest_estimators": 200,
+    "isolation_forest_contamination": 0.01,
+    "gru_units": 32,
+    "gru_epochs": 50,
+    "gru_batch_size": 32,
+    "gru_threshold_percentile": 99,
+    "decision": "REJECT if Isolation Forest OR Temporal GRU detects inconsistency",
+    "interpretation": "REJECT indicates inconsistency with learned statistical or temporal behavior. It is a security alert, not automatic proof of an FDI attack."
+}

@@ -1,0 +1,15 @@
+{
+    "dataset": "Jin",
+    "task": "DO_FORECASTING",
+    "task_description": "Forecast future dissolved oxygen conditions",
+    "semantic_parameters": [
+        "DO",
+        "WT",
+        "TN",
+        "pH",
+        "EC"
+    ],
+    "total_parameters": 9,
+    "selected_parameters": 5,
+    "feature_reduction_percent": 44.44
+}

@@ -1,0 +1,22 @@
+WQMS DIGITAL TWIN - SECURITY EXPERIMENT SUMMARY
+============================================================
+
+Han Isolation Forest threshold: -0.005033214032329944
+GRU FDI residual threshold (99%): 1.0794943148821783
+
+GRU FDI PERFORMANCE
+----------------------------------------
+TP = 3000
+TN = 592
+FP = 8
+FN = 0
+Detection Rate = 100%
+False Positive Rate = 1.3333%
+Precision = 99.7340%
+F1 = 99.8668%
+
+KEY OBSERVATION
+----------------------------------------
+GRU provides the primary temporal FDI detection capability.
+Isolation Forest provides complementary statistical anomaly detection.
+The OR-combined detector increases false positives in the current experiment.

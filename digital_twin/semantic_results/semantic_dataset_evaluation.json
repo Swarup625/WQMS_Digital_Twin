@@ -1,0 +1,44 @@
+[
+    {
+        "dataset": "Han",
+        "task": "DO_FORECASTING",
+        "original_rows": 7294,
+        "valid_rows": 6475,
+        "skipped_rows": 819,
+        "total_parameters": 9,
+        "semantic_parameters": 5,
+        "semantic_parameter_names": [
+            "DO",
+            "NH3-N",
+            "pH",
+            "WT",
+            "CODMn"
+        ],
+        "parameter_reduction_percent": 44.44,
+        "average_full_payload_bytes": 46.0,
+        "average_semantic_payload_bytes": 26.0,
+        "average_bytes_saved": 20.0,
+        "average_byte_reduction_percent": 43.48
+    },
+    {
+        "dataset": "Jin",
+        "task": "DO_FORECASTING",
+        "original_rows": 7293,
+        "valid_rows": 6188,
+        "skipped_rows": 1105,
+        "total_parameters": 9,
+        "semantic_parameters": 5,
+        "semantic_parameter_names": [
+            "DO",
+            "WT",
+            "TN",
+            "pH",
+            "EC"
+        ],
+        "parameter_reduction_percent": 44.44,
+        "average_full_payload_bytes": 46.0,
+        "average_semantic_payload_bytes": 26.0,
+        "average_bytes_saved": 20.0,
+        "average_byte_reduction_percent": 43.48
+    }
+]

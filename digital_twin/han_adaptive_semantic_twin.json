@@ -1,0 +1,114 @@
+{
+    "system": {
+        "name": "AquaTwin-Secure",
+        "module": "Adaptive Semantic Relevance Engine",
+        "version": "1.0"
+    },
+    "dataset": "Han",
+    "timestamp": "2026-09-28T13:04:49.558381",
+    "mode": "NORMAL",
+    "full_state": {
+        "WT": 21.32619048,
+        "pH": 8.082857143,
+        "DO": 8.084114286,
+        "CODMn": 2.236514069,
+        "NH3-N": 0.051718571,
+        "TP": 0.041192857,
+        "TN": 1.488557143,
+        "EC": 357.6051613,
+        "Turbidity": 21.06819264
+    },
+    "predicted_state": {
+        "WT": 21.32619048,
+        "pH": 8.120702743530273,
+        "DO": 8.084114286,
+        "CODMn": 2.313215732574463,
+        "NH3-N": 0.051718571,
+        "TP": 0.0400001481175422,
+        "TN": 1.488557143,
+        "EC": 355.4454345703125,
+        "Turbidity": 21.06819264
+    },
+    "state_change": {
+        "WT": 0.0,
+        "pH": 0.037845600530273416,
+        "DO": 0.0,
+        "CODMn": 0.07670166357446284,
+        "NH3-N": 0.0,
+        "TP": -0.001192708882457802,
+        "TN": 0.0,
+        "EC": -2.15972672968752,
+        "Turbidity": 0.0
+    },
+    "change_scores": {
+        "WT": 0.0,
+        "pH": 0.017523328303553062,
+        "DO": 0.0,
+        "CODMn": 0.03551452251811525,
+        "NH3-N": 0.0,
+        "TP": 0.0005522499055379886,
+        "TN": 0.0,
+        "EC": 1.0,
+        "Turbidity": 0.0
+    },
+    "relevance_scores": {
+        "WT": 0.0048931950450304,
+        "pH": 0.013531537620369818,
+        "DO": 0.5,
+        "CODMn": 0.01472930988263597,
+        "NH3-N": 0.013509119875150372,
+        "TP": 0.00016567497166139657,
+        "TN": 0.0,
+        "EC": 0.3,
+        "Turbidity": 0.0
+    },
+    "anomaly_state": {
+        "status": "NORMAL",
+        "score": 0.316423680601933,
+        "anomalous_parameters": []
+    },
+    "security_state": {
+        "decision": "ACCEPT",
+        "detector_source": "NONE"
+    },
+    "adaptive_semantic_selection": {
+        "base_k": 5,
+        "selected_parameters": [
+            "DO",
+            "EC",
+            "CODMn",
+            "pH",
+            "NH3-N"
+        ],
+        "transmitted_count": 5,
+        "total_parameters": 9,
+        "payload_reduction_percent": 44.44
+    },
+    "semantic_payload": {
+        "DO": {
+            "current": 8.084114286,
+            "predicted": 8.084114286,
+            "change": 0.0
+        },
+        "EC": {
+            "current": 357.6051613,
+            "predicted": 355.4454345703125,
+            "change": -2.15972672968752
+        },
+        "CODMn": {
+            "current": 2.236514069,
+            "predicted": 2.313215732574463,
+            "change": 0.07670166357446284
+        },
+        "pH": {
+            "current": 8.082857143,
+            "predicted": 8.120702743530273,
+            "change": 0.037845600530273416
+        },
+        "NH3-N": {
+            "current": 0.051718571,
+            "predicted": 0.051718571,
+            "change": 0.0
+        }
+    }
+}

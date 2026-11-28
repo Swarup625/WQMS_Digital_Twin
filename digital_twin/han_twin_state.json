@@ -1,0 +1,57 @@
+{
+    "digital_twin": {
+        "name": "WQMS Digital Twin",
+        "version": "1.0",
+        "dataset": "Han",
+        "timestamp": "2026-10-08T13:13:09.277199",
+        "sampling_interval_hours": 4,
+        "forecast_horizon_hours": 4,
+        "history_window_observations": 24,
+        "history_window_hours": 96,
+        "parameters": [
+            "WT",
+            "pH",
+            "DO",
+            "CODMn",
+            "NH3-N",
+            "TP",
+            "TN",
+            "EC",
+            "Turbidity"
+        ],
+        "current_state": {
+            "WT": 21.32619048,
+            "pH": 8.082857143,
+            "DO": 8.084114286,
+            "CODMn": 2.236514069,
+            "NH3-N": 0.051718571,
+            "TP": 0.041192857,
+            "TN": 1.488557143,
+            "EC": 357.6051613,
+            "Turbidity": 21.06819264
+        },
+        "predicted_next_state": {
+            "WT": 21.32619048,
+            "pH": 8.120702743530273,
+            "DO": 8.084114286,
+            "CODMn": 2.313215494155884,
+            "NH3-N": 0.051718571,
+            "TP": 0.04000014811754227,
+            "TN": 1.488557143,
+            "EC": 355.4454345703125,
+            "Turbidity": 21.06819264
+        },
+        "state_difference": {
+            "WT": 0.0,
+            "pH": 0.037845600530273416,
+            "DO": 0.0,
+            "CODMn": 0.07670142515588374,
+            "NH3-N": 0.0,
+            "TP": -0.0011927088824577325,
+            "TN": 0.0,
+            "EC": -2.15972672968752,
+            "Turbidity": 0.0
+        },
+        "status": "ACTIVE"
+    }
+}

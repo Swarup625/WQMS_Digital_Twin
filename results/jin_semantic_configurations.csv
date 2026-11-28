@@ -1,0 +1,6 @@
+dataset,configuration,feature_ranking,selected_parameters,parameter_count,total_parameters,payload_reduction_percent
+Jin,All-9,DO -> WT -> TN -> pH -> EC -> CODMn -> NH3-N -> TP -> Turbidity,"DO, WT, TN, pH, EC, CODMn, NH3-N, TP, Turbidity",9,9,0.0
+Jin,Top-7,DO -> WT -> TN -> pH -> EC -> CODMn -> NH3-N -> TP -> Turbidity,"DO, WT, TN, pH, EC, CODMn, NH3-N",7,9,22.22
+Jin,Top-5,DO -> WT -> TN -> pH -> EC -> CODMn -> NH3-N -> TP -> Turbidity,"DO, WT, TN, pH, EC",5,9,44.44
+Jin,Top-3,DO -> WT -> TN -> pH -> EC -> CODMn -> NH3-N -> TP -> Turbidity,"DO, WT, TN",3,9,66.67
+Jin,DO-only,DO -> WT -> TN -> pH -> EC -> CODMn -> NH3-N -> TP -> Turbidity,DO,1,9,88.89

@@ -1,0 +1,56 @@
+{
+    "dataset": "Jin",
+    "task": "DO_FORECASTING",
+    "full_transmission": {
+        "parameters": 9,
+        "payload_bytes": 46
+    },
+    "semantic_transmission": {
+        "parameters": 5,
+        "semantic_parameters": [
+            "DO",
+            "WT",
+            "TN",
+            "pH",
+            "EC"
+        ],
+        "payload_bytes": 26
+    },
+    "comparison": {
+        "parameters_reduced": 44.44444444444444,
+        "bytes_saved": 20,
+        "byte_reduction_percent": 43.48
+    },
+    "reconstruction": {
+        "DO": {
+            "original": 6.636769,
+            "decoded": 6.636768817901611,
+            "error": 1.820983888123351e-07,
+            "correct": true
+        },
+        "WT": {
+            "original": 22.514143,
+            "decoded": 22.514142990112305,
+            "error": 9.887695995303147e-09,
+            "correct": true
+        },
+        "TN": {
+            "original": 3.023986,
+            "decoded": 3.0239861011505127,
+            "error": 1.0115051285453092e-07,
+            "correct": true
+        },
+        "pH": {
+            "original": 6.941371,
+            "decoded": 6.941370964050293,
+            "error": 3.594970721110258e-08,
+            "correct": true
+        },
+        "EC": {
+            "original": 154.270427,
+            "decoded": 154.2704315185547,
+            "error": 4.51855467531459e-06,
+            "correct": true
+        }
+    }
+}

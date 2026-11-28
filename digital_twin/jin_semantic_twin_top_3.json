@@ -1,0 +1,87 @@
+{
+    "system": {
+        "name": "AquaTwin-Secure",
+        "module": "Semantic Digital Twin",
+        "version": "1.0"
+    },
+    "dataset": "Jin",
+    "timestamp": "2026-09-29T22:11:05.322746",
+    "semantic_layer": {
+        "task": "Water Quality Forecasting",
+        "feature_ranking": [
+            "DO",
+            "WT",
+            "TN",
+            "pH",
+            "EC",
+            "CODMn",
+            "NH3-N",
+            "TP",
+            "Turbidity"
+        ],
+        "semantic_configuration": "Top-3",
+        "selected_parameters": [
+            "DO",
+            "WT",
+            "TN"
+        ],
+        "total_parameters": 9,
+        "transmitted_parameters": 3,
+        "payload_reduction_percent": 66.67
+    },
+    "current_state": {
+        "WT": 22.51414285714286,
+        "pH": 6.941371428571429,
+        "DO": 6.636769230769234,
+        "CODMn": 3.663342857142856,
+        "NH3-N": 0.3272828571428569,
+        "TP": 0.2007685714285713,
+        "TN": 3.0239857142857134,
+        "EC": 154.27042735042076,
+        "Turbidity": 83.19017715616398
+    },
+    "predicted_state": {
+        "WT": 21.228723526000977,
+        "pH": 6.938462257385254,
+        "DO": 6.946400165557861,
+        "CODMn": 3.986417293548584,
+        "NH3-N": 0.3987112045288086,
+        "TP": 0.2007685714285713,
+        "TN": 3.20631742477417,
+        "EC": 163.2765655517578,
+        "Turbidity": 92.5762710571289
+    },
+    "semantic_payload": {
+        "DO": {
+            "current": 6.636769230769234,
+            "predicted": 6.946400165557861,
+            "change": 0.30963093478862724
+        },
+        "WT": {
+            "current": 22.51414285714286,
+            "predicted": 21.228723526000977,
+            "change": -1.2854193311418847
+        },
+        "TN": {
+            "current": 3.0239857142857134,
+            "predicted": 3.20631742477417,
+            "change": 0.18233171048845653
+        }
+    },
+    "anomaly_state": {
+        "status": "NORMAL",
+        "score": 0.3104842893148161,
+        "anomalous_parameters": []
+    },
+    "security_state": {
+        "decision": "ACCEPT",
+        "detector_source": "NONE",
+        "isolation_forest_flag": 0,
+        "temporal_gru_flag": 0
+    },
+    "decision": {
+        "anomaly_status": "NORMAL",
+        "security_status": "ACCEPT",
+        "twin_status": "SYNCHRONIZED"
+    }
+}

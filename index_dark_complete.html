@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        http-equiv="Cache-Control"
+        content="no-cache, no-store, must-revalidate"
+    >
+
+    <title>WQMS Digital Twin</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css?v=3"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <div class="header-left">
+
+            <div class="brand-row">
+
+                <div class="brand-icon">
+                    W
+                </div>
+
+                <div>
+
+                    <h1>
+                        WQMS Digital Twin
+                    </h1>
+
+                    <p>
+                        Secure Semantic Water Quality Management System
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="system-status">
+
+            <span class="dot"></span>
+
+            SYSTEM ONLINE
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         CONTROLS
+         ===================================================== -->
+
+    <section class="controls">
+
+
+        <div class="river-selector">
+
+            <label for="river">
+                River
+            </label>
+
+            <select id="river">
+
+                <option value="han">
+                    Han River
+                </option>
+
+                <option value="jin">
+                    Jin River
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <button
+            id="btn-twin"
+            onclick="runTwin()"
+        >
+            ▶ Run Digital Twin
+        </button>
+
+
+        <button
+            id="btn-anomaly"
+            onclick="runAnomaly()"
+        >
+            ⚠ Run Anomaly Detection
+        </button>
+
+
+        <button
+            id="btn-security"
+            onclick="runSecurity()"
+        >
+            🛡 Run Security
+        </button>
+
+
+        <button
+            id="btn-semantic"
+            onclick="runSemantic()"
+        >
+            🧠 Run Semantic Analysis
+        </button>
+
+
+        <button
+            id="btn-start-mqtt"
+            onclick="startMQTT()"
+        >
+            📡 Start MQTT
+        </button>
+
+
+        <button
+            id="btn-stop-mqtt"
+            onclick="stopMQTT()"
+        >
+            ■ Stop MQTT
+        </button>
+
+
+        <button
+            onclick="refreshAll()"
+        >
+            ↻ Refresh
+        </button>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         MQTT STATUS
+         ===================================================== -->
+
+    <div class="mqtt-status-panel">
+
+        <div>
+
+            <strong>
+                MQTT Stream
+            </strong>
+
+            <span
+                id="mqtt-status"
+                class="status-stopped"
+            >
+                Checking...
+            </span>
+
+        </div>
+
+
+        <div
+            id="selected-river"
+            class="selected-river"
+        >
+            HAN RIVER
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         DIGITAL TWIN
+         ===================================================== -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>
+                    Digital Twin State
+                </h2>
+
+                <p id="twin-meta">
+                    Waiting for live telemetry...
+                </p>
+
+            </div>
+
+            <div
+                id="sequence-badge"
+                class="sequence-badge"
+            >
+                SEQ --
+            </div>
+
+        </div>
+
+
+        <div
+            id="state"
+            class="state-grid"
+        >
+
+            <div class="empty">
+                Waiting for Digital Twin data...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ANOMALY + SECURITY
+         ===================================================== -->
+
+    <section class="two-column">
+
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                <span class="panel-icon warning">
+                    ⚠
+                </span>
+
+                <div>
+
+                    <h2>
+                        Anomaly Detection
+                    </h2>
+
+                    <p>
+                        Residual-based water quality monitoring
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="anomaly">
+                Loading...
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                <span class="panel-icon shield">
+                    🛡
+                </span>
+
+                <div>
+
+                    <h2>
+                        Security Monitor
+                    </h2>
+
+                    <p>
+                        Isolation Forest + Temporal GRU
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="security">
+                Loading...
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         SEMANTIC
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon semantic">
+                🧠
+            </span>
+
+            <div>
+
+                <h2>
+                    Semantic Communication
+                </h2>
+
+                <p>
+                    Task-oriented telemetry reduction
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div id="semantic">
+
+            Loading semantic analysis...
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ARCHITECTURE
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon architecture-icon">
+                ◈
+            </span>
+
+            <div>
+
+                <h2>
+                    System Architecture
+                </h2>
+
+                <p>
+                    End-to-end Digital Twin pipeline
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="architecture">
+
+            <div class="architecture-node">
+                🌊 Water Environment
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                📡 Sensor / Dataset
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                📨 MQTT
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🧠 Digital Twin
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🔮 Forecast
+            </div>
+
+            <span>→</span>
+
+            <div class="architecture-node">
+                🛡 Security
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROCESS STATUS
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon">
+                ⚙
+            </span>
+
+            <div>
+
+                <h2>
+                    Process Status
+                </h2>
+
+                <p>
+                    Dashboard-controlled services
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="process-status"
+            class="process-grid"
+        >
+            Loading...
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SYSTEM LOG
+         ===================================================== -->
+
+    <section class="panel">
+
+        <div class="panel-title">
+
+            <span class="panel-icon">
+                ▣
+            </span>
+
+            <div>
+
+                <h2>
+                    System Log
+                </h2>
+
+                <p>
+                    Dashboard activity
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <pre id="log">Dashboard ready.</pre>
+
+    </section>
+
+
+</div>
+
+
+<script>
+
+
+// ==========================================================
+// GLOBALS
+// ==========================================================
+
+const parameters = [
+
+    "WT",
+    "pH",
+    "DO",
+    "CODMn",
+    "NH3-N",
+    "TP",
+    "TN",
+    "EC",
+    "Turbidity"
+
+];
+
+
+let liveTwinData = null;
+
+let refreshInProgress = false;
+
+
+// ==========================================================
+// LOG
+// ==========================================================
+
+function log(message) {
+
+    const element =
+        document.getElementById("log");
+
+    const time =
+        new Date().toLocaleTimeString();
+
+    element.textContent =
+        `[${time}] ${message}\n` +
+        element.textContent;
+
+}
+
+
+// ==========================================================
+// FETCH
+// ==========================================================
+
+async function fetchJSON(
+    url,
+    options = {}
+) {
+
+    const response =
+        await fetch(
+            url,
+            {
+                cache: "no-store",
+                ...options
+            }
+        );
+
+    const text =
+        await response.text();
+
+    let data;
+
+    try {
+
+        data = JSON.parse(text);
+
+    }
+
+    catch {
+
+        throw new Error(
+            `Invalid server response (${response.status})`
+        );
+
+    }
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.message ||
+            `HTTP ${response.status}`
+        );
+
+    }
+
+
+    return data;
+
+}
+
+
+// ==========================================================
+// BUTTON STATE
+// ==========================================================
+
+function setButtonState(
+    id,
+    state
+) {
+
+    const button =
+        document.getElementById(id);
+
+    if (!button) {
+        return;
+    }
+
+    button.classList.remove(
+        "button-running",
+        "button-success",
+        "button-error"
+    );
+
+
+    if (state === "running") {
+
+        button.classList.add(
+            "button-running"
+        );
+
+    }
+
+
+    if (state === "success") {
+
+        button.classList.add(
+            "button-success"
+        );
+
+    }
+
+
+    if (state === "error") {
+
+        button.classList.add(
+            "button-error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// LIVE TWIN
+// ==========================================================
+
+async function loadLiveTwinData() {
+
+    const river =
+        document.getElementById(
+            "river"
+        ).value;
+
+
+    try {
+
+        const data =
+            await fetchJSON(
+                `/api/live-state/${river}`
+            );
+
+
+        if (
+            data.status ===
+            "temporarily_unavailable"
+        ) {
+
+            return;
+
+        }
+
+
+        liveTwinData = data;
+
+
+        displayState(data);
+
+        displayAnomaly(data);
+
+        displaySecurity(data);
+
+
+        document.getElementById(
+            "selected-river"
+        ).textContent =
+            `${river.toUpperCase()} RIVER`;
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `Live Twin request failed: ${error.message}`
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// STATE DISPLAY
+// ==========================================================
+
+function displayState(data) {
+
+    const container =
+        document.getElementById(
+            "state"
+        );
+
+    const meta =
+        document.getElementById(
+            "twin-meta"
+        );
+
+    const sequenceBadge =
+        document.getElementById(
+            "sequence-badge"
+        );
+
+
+    if (
+        !data ||
+        data.status === "not_available"
+    ) {
+
+        container.innerHTML = `
+            <div class="empty">
+                Live Digital Twin state not available.
+            </div>
+        `;
+
+        meta.textContent =
+            "Waiting for live telemetry...";
+
+        return;
+
+    }
+
+
+    const current =
+        data.current_state || {};
+
+    const forecast =
+        data.forecast || {};
+
+
+    container.innerHTML = "";
+
+
+    parameters.forEach(
+        parameter => {
+
+            const currentValue =
+                current[parameter];
+
+            const forecastData =
+                forecast[parameter] || {};
+
+            const predictedValue =
+                forecastData.predicted_value;
+
+            const model =
+                forecastData.model || "--";
+
+            const difference =
+                forecastData.difference;
+
+
+            let differenceText =
+                "--";
+
+
+            if (
+                difference !== undefined &&
+                difference !== null
+            ) {
+
+                const number =
+                    Number(difference);
+
+                differenceText =
+                    (
+                        number >= 0
+                        ? "+"
+                        : ""
+                    ) +
+                    number.toFixed(3);
+
+            }
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                "metric";
+
+
+            card.innerHTML = `
+
+                <div class="metric-header">
+
+                    <div class="metric-name">
+                        ${parameter}
+                    </div>
+
+                    <div class="metric-dot"></div>
+
+                </div>
+
+
+                <div class="metric-row">
+
+                    <span>
+                        Current
+                    </span>
+
+                    <strong>
+                        ${
+                            currentValue !== undefined
+                            ? Number(
+                                currentValue
+                              ).toFixed(3)
+                            : "--"
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-row forecast-row">
+
+                    <span>
+                        Forecast
+                    </span>
+
+                    <strong class="forecast-value">
+                        ${
+                            predictedValue !== undefined
+                            ? Number(
+                                predictedValue
+                              ).toFixed(3)
+                            : "--"
+                        }
+                    </strong>
+
+                </div>
+
+
+                <div class="metric-footer">
+
+                    <span>
+                        ${model}
+                    </span>
+
+                    <span>
+                        Δ ${differenceText}
+                    </span>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+
+    const dataset =
+        data.dataset || "Unknown";
+
+    const sequence =
+        data.sequence !== undefined
+        ? data.sequence
+        : "--";
+
+    const updated =
+        data.updated_at
+        ? new Date(
+            data.updated_at
+          ).toLocaleTimeString()
+        : "--";
+
+
+    meta.textContent =
+        `${dataset} River  •  Sequence ${sequence}  •  Updated ${updated}`;
+
+
+    sequenceBadge.textContent =
+        `SEQ ${sequence}`;
+
+}
+
+
+// ==========================================================
+// ANOMALY
+// ==========================================================
+
+function displayAnomaly(data) {
+
+    const anomaly =
+        data.anomaly || {};
+
+    const status =
+        anomaly.status || "UNKNOWN";
+
+    const anomalousParameters =
+        anomaly.anomalous_parameters || [];
+
+
+    const isNormal =
+        status === "NORMAL";
+
+
+    const statusClass =
+        isNormal
+        ? "status-good"
+        : "status-danger";
+
+
+    document.getElementById(
+        "anomaly"
+    ).innerHTML = `
+
+        <div class="result-status ${statusClass}">
+
+            ${
+                isNormal
+                ? "✓"
+                : "⚠"
+            }
+
+            ${status}
+
+        </div>
+
+
+        <div class="info-row">
+
+            <span>
+                Anomalous Parameters
+            </span>
+
+            <strong>
+
+                ${
+                    anomalousParameters.length
+                    ? anomalousParameters.join(", ")
+                    : "None"
+                }
+
+            </strong>
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================================
+// SECURITY
+// ==========================================================
+
+function displaySecurity(data) {
+
+    const security =
+        data.security || {};
+
+
+    const decision =
+        security.decision || "UNKNOWN";
+
+    const detector =
+        security.detector || "NONE";
+
+
+    const isolationForest =
+        security.isolation_forest || {};
+
+    const temporalGRU =
+        security.temporal_gru || {};
+
+
+    const decisionClass =
+        decision === "ACCEPT"
+        ? "status-good"
+        : "status-danger";
+
+
+    const ifStatus =
+        isolationForest.alert
+        ? "ALERT"
+        : "NORMAL";
+
+
+    const gruStatus =
+        temporalGRU.alert
+        ? "ALERT"
+        : "NORMAL";
+
+
+    const ifClass =
+        isolationForest.alert
+        ? "status-danger-text"
+        : "status-good-text";
+
+
+    const gruClass =
+        temporalGRU.alert
+        ? "status-danger-text"
+        : "status-good-text";
+
+
+    document.getElementById(
+        "security"
+    ).innerHTML = `
+
+        <div class="result-status ${decisionClass}">
+
+            ${
+                decision === "ACCEPT"
+                ? "✓"
+                : "⚠"
+            }
+
+            ${decision}
+
+        </div>
+
+
+        <div class="security-grid">
+
+
+            <div class="security-item">
+
+                <span>
+                    Detector
+                </span>
+
+                <strong>
+                    ${detector}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Isolation Forest
+                </span>
+
+                <strong class="${ifClass}">
+                    ${ifStatus}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Temporal GRU
+                </span>
+
+                <strong class="${gruClass}">
+                    ${gruStatus}
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    GRU Score
+                </span>
+
+                <strong>
+                    ${
+                        temporalGRU.score !== undefined
+                        ? Number(
+                            temporalGRU.score
+                          ).toFixed(6)
+                        : "--"
+                    }
+                </strong>
+
+            </div>
+
+
+            <div class="security-item">
+
+                <span>
+                    Threshold
+                </span>
+
+                <strong>
+                    ${
+                        temporalGRU.threshold !== undefined
+                        ? Number(
+                            temporalGRU.threshold
+                          ).toFixed(6)
+                        : "--"
+                    }
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    `;
+
+}
+
+
+// ==========================================================
+// SEMANTIC
+// ==========================================================
+
+async function loadSemantic() {
+
+    const river =
+        document.getElementById(
+            "river"
+        ).value;
+
+
+    try {
+
+        const data =
+            await fetchJSON(
+                `/api/semantic/${river}`
+            );
+
+
+        if (
+            data.status ===
+            "not_available"
+        ) {
+
+            document.getElementById(
+                "semantic"
+            ).innerHTML = `
+                <div class="empty">
+                    Semantic analysis results not available yet.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        const modes =
+            data.modes || {};
+
+
+        let html = `
+
+            <div class="semantic-header">
+
+                <div>
+                    <strong>
+                        ${data.dataset || river}
+                    </strong>
+
+                    <span>
+                        ${data.total_rows || "--"} rows
+                    </span>
+                </div>
+
+                <div class="semantic-ranking">
+                    Ranking:
+                    ${
+                        (data.semantic_ranking || [])
+                        .slice(0, 5)
+                        .join(" → ")
+                    }
+                </div>
+
+            </div>
+
+            <div class="semantic-table">
+
+                <div class="semantic-row semantic-head">
+
+                    <span>Mode</span>
+                    <span>Features</span>
+                    <span>Reduction</span>
+                    <span>Byte Reduction</span>
+
+                </div>
+
+        `;
+
+
+        Object.entries(modes).forEach(
+            ([mode, values]) => {
+
+                html += `
+
+                    <div class="semantic-row">
+
+                        <span>
+                            ${mode}
+                        </span>
+
+                        <span>
+                            ${
+                                values.parameters_sent
+                                ?? values.selected_features
+                                ?? "--"
+                            }
+                        </span>
+
+                        <span>
+                            ${
+                                formatPercent(
+                                    values.feature_reduction_percent
+                                )
+                            }
+                        </span>
+
+                        <span>
+                            ${
+                                formatPercent(
+                                    values.byte_reduction_percent
+                                )
+                            }
+                        </span>
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+        html += `
+            </div>
+
+            <div class="semantic-footnote">
+                Payload reduction shown from the serialized
+                semantic communication demonstration.
+            </div>
+        `;
+
+
+        document.getElementById(
+            "semantic"
+        ).innerHTML = html;
+
+    }
+
+
+    catch(error) {
+
+        document.getElementById(
+            "semantic"
+        ).innerHTML = `
+            <div class="empty">
+                Semantic results not available.
+            </div>
+        `;
+
+    }
+
+}
+
+
+function formatPercent(value) {
+
+    if (
+        value === undefined ||
+        value === null ||
+        Number.isNaN(Number(value))
+    ) {
+
+        return "--";
+
+    }
+
+    return `${Number(value).toFixed(2)}%`;
+
+}
+
+
+// ==========================================================
+// RUN PROGRAM
+// ==========================================================
+
+async function runEndpoint(
+    endpoint,
+    message,
+    buttonId
+) {
+
+    log(message);
+
+    setButtonState(
+        buttonId,
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                endpoint,
+                {
+                    method: "POST"
+                }
+            );
+
+
+        if (result.success === false) {
+
+            throw new Error(
+                result.message ||
+                "Process failed."
+            );
+
+        }
+
+
+        log(
+            `✓ ${
+                result.message ||
+                "Process started."
+            }`
+        );
+
+
+        setButtonState(
+            buttonId,
+            "success"
+        );
+
+
+        setTimeout(
+            () => {
+                setButtonState(
+                    buttonId,
+                    null
+                );
+            },
+            2500
+        );
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ ${error.message}`
+        );
+
+
+        setButtonState(
+            buttonId,
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// BUTTON ACTIONS
+// ==========================================================
+
+function runTwin() {
+
+    runEndpoint(
+        "/api/run/twin",
+        "Starting Digital Twin...",
+        "btn-twin"
+    );
+
+}
+
+
+function runAnomaly() {
+
+    runEndpoint(
+        "/api/run/anomaly",
+        "Starting anomaly detection...",
+        "btn-anomaly"
+    );
+
+}
+
+
+function runSecurity() {
+
+    runEndpoint(
+        "/api/run/security",
+        "Starting security engine...",
+        "btn-security"
+    );
+
+}
+
+
+function runSemantic() {
+
+    runEndpoint(
+        "/api/run/semantic",
+        "Starting semantic analysis...",
+        "btn-semantic"
+    );
+
+}
+
+
+// ==========================================================
+// MQTT START
+// ==========================================================
+
+async function startMQTT() {
+
+    log(
+        "Starting Digital Twin bridge, then MQTT publisher..."
+    );
+
+
+    setButtonState(
+        "btn-start-mqtt",
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                "/api/mqtt/start",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        if (result.success === false) {
+
+            throw new Error(
+                result.message ||
+                "MQTT failed to start."
+            );
+
+        }
+
+
+        log(
+            `✓ ${result.message}`
+        );
+
+
+        setButtonState(
+            "btn-start-mqtt",
+            "success"
+        );
+
+
+        updateMQTTStatus();
+
+        updateProcessStatus();
+
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ MQTT start failed: ${error.message}`
+        );
+
+
+        setButtonState(
+            "btn-start-mqtt",
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// MQTT STOP
+// ==========================================================
+
+async function stopMQTT() {
+
+    log(
+        "Stopping MQTT publisher and Digital Twin bridge..."
+    );
+
+
+    setButtonState(
+        "btn-stop-mqtt",
+        "running"
+    );
+
+
+    try {
+
+        const result =
+            await fetchJSON(
+                "/api/mqtt/stop",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        log(
+            `✓ ${result.message}`
+        );
+
+
+        setButtonState(
+            "btn-stop-mqtt",
+            "success"
+        );
+
+
+        updateMQTTStatus();
+
+        updateProcessStatus();
+
+
+    }
+
+
+    catch(error) {
+
+        log(
+            `✗ MQTT stop failed: ${error.message}`
+        );
+
+
+        setButtonState(
+            "btn-stop-mqtt",
+            "error"
+        );
+
+    }
+
+}
+
+
+// ==========================================================
+// MQTT STATUS
+// ==========================================================
+
+async function updateMQTTStatus() {
+
+    try {
+
+        const data =
+            await fetchJSON(
+                "/api/mqtt/status"
+            );
+
+
+        const element =
+            document.getElementById(
+                "mqtt-status"
+            );
+
+
+        if (
+            data.publisher_running &&
+            data.bridge_running
+        ) {
+
+            element.textContent =
+                "● MQTT + DIGITAL TWIN RUNNING";
+
+            element.className =
+                "status-running";
+
+        }
+
+        else if (
+            data.publisher_running
+        ) {
+
+            element.textContent =
+                "● MQTT RUNNING / BRIDGE STOPPED";
+
+            element.className =
+                "status-warning";
+
+        }
+
+        else if (
+            data.bridge_running
+        ) {
+
+            element.textContent =
+                "● BRIDGE RUNNING / MQTT STOPPED";
+
+            element.className =
+                "status-warning";
+
+        }
+
+        else {
+
+            element.textContent =
+                "○ STOPPED";
+
+            element.className =
+                "status-stopped";
+
+        }
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "mqtt-status"
+        ).textContent =
+            "● ERROR";
+
+    }
+
+}
+
+
+// ==========================================================
+// PROCESS STATUS
+// ==========================================================
+
+async function updateProcessStatus() {
+
+    try {
+
+        const data =
+            await fetchJSON(
+                "/api/processes"
+            );
+
+
+        const names = {
+
+            twin:
+                "Digital Twin",
+
+            anomaly:
+                "Anomaly Engine",
+
+            security:
+                "Security Engine",
+
+            semantic:
+                "Semantic Engine",
+
+            mqtt_publisher:
+                "MQTT Publisher",
+
+            mqtt_twin_bridge:
+                "MQTT Twin Bridge"
+
+        };
+
+
+        const container =
+            document.getElementById(
+                "process-status"
+            );
+
+
+        container.innerHTML = "";
+
+
+        Object.entries(names).forEach(
+            ([key, name]) => {
+
+                const info =
+                    data[key] || {};
+
+                const running =
+                    Boolean(info.running);
+
+
+                const card =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                card.className =
+                    "process-item";
+
+
+                card.innerHTML = `
+
+                    <span>
+                        ${name}
+                    </span>
+
+                    <strong class="${
+                        running
+                        ? "status-good-text"
+                        : "process-ready"
+                    }">
+
+                        ${
+                            running
+                            ? "RUNNING"
+                            : "READY"
+                        }
+
+                    </strong>
+
+                `;
+
+
+                container.appendChild(card);
+
+            }
+        );
+
+    }
+
+    catch(error) {
+
+        document.getElementById(
+            "process-status"
+        ).textContent =
+            "Process status unavailable.";
+
+    }
+
+}
+
+
+// ==========================================================
+// REFRESH
+// ==========================================================
+
+async function refreshAll() {
+
+    if (refreshInProgress) {
+        return;
+    }
+
+
+    refreshInProgress = true;
+
+
+    try {
+
+        await loadLiveTwinData();
+
+        await loadSemantic();
+
+        await updateMQTTStatus();
+
+        await updateProcessStatus();
+
+    }
+
+    finally {
+
+        refreshInProgress = false;
+
+    }
+
+}
+
+
+// ==========================================================
+// RIVER CHANGE
+// ==========================================================
+
+document
+    .getElementById("river")
+    .addEventListener(
+        "change",
+        () => {
+
+            const river =
+                document.getElementById(
+                    "river"
+                ).value;
+
+            log(
+                `Switched to ${
+                    river.toUpperCase()
+                } River`
+            );
+
+            refreshAll();
+
+        }
+    );
+
+
+// ==========================================================
+// INITIAL
+// ==========================================================
+
+refreshAll();
+
+
+// ==========================================================
+// LIVE REFRESH
+// ==========================================================
+
+setInterval(
+    refreshAll,
+    2000
+);
+
+
+</script>
+
+</body>
+
+</html>

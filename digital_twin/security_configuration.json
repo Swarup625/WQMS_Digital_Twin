@@ -1,0 +1,22 @@
+{
+    "multi_parameter_threshold": 2,
+    "strong_residual_score": 2.0,
+    "coherent_event_fraction": 0.5,
+    "parameters": [
+        "WT",
+        "pH",
+        "DO",
+        "CODMn",
+        "NH3-N",
+        "TP",
+        "TN",
+        "EC",
+        "Turbidity"
+    ],
+    "interpretation": {
+        "NORMAL": "Twin prediction consistent with measurement",
+        "ENVIRONMENTAL_ANOMALY": "Measurement deviation requiring investigation",
+        "ENVIRONMENTAL_EVENT": "Multiple parameters change coherently",
+        "SECURITY_SUSPICION": "Measurement pattern is inconsistent with expected Twin behavior and warrants security investigation"
+    }
+}

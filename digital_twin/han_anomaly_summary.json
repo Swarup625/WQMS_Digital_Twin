@@ -1,0 +1,53 @@
+{
+    "dataset": "Han",
+    "total_rows": 300,
+    "total_anomalies": 31,
+    "overall_anomaly_percentage": 10.333333333333334,
+    "parameter_summary": {
+        "WT": {
+            "anomaly_count": 6,
+            "anomaly_percentage": 2.0,
+            "threshold": 0.9993272268018667
+        },
+        "pH": {
+            "anomaly_count": 3,
+            "anomaly_percentage": 1.0,
+            "threshold": 0.0700836624543852
+        },
+        "DO": {
+            "anomaly_count": 3,
+            "anomaly_percentage": 1.0,
+            "threshold": 0.9350340262327845
+        },
+        "CODMn": {
+            "anomaly_count": 5,
+            "anomaly_percentage": 1.6666666666666667,
+            "threshold": 0.4780114967329852
+        },
+        "NH3-N": {
+            "anomaly_count": 3,
+            "anomaly_percentage": 1.0,
+            "threshold": 0.03560285325054792
+        },
+        "TP": {
+            "anomaly_count": 3,
+            "anomaly_percentage": 1.0,
+            "threshold": 0.006438031398895632
+        },
+        "TN": {
+            "anomaly_count": 5,
+            "anomaly_percentage": 1.6666666666666667,
+            "threshold": 0.04749508940484808
+        },
+        "EC": {
+            "anomaly_count": 10,
+            "anomaly_percentage": 3.3333333333333335,
+            "threshold": 32.3577726702966
+        },
+        "Turbidity": {
+            "anomaly_count": 8,
+            "anomaly_percentage": 2.6666666666666665,
+            "threshold": 4.067879565960214
+        }
+    }
+}

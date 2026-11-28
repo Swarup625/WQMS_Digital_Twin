@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaTwin — Security Demonstration</title>
+
+    <style>
+        :root {
+            --bg: #030812;
+            --bg2: #071321;
+            --panel: rgba(8,20,37,.82);
+            --border: rgba(83,178,255,.18);
+            --cyan: #28c7ff;
+            --blue: #3182ff;
+            --purple: #8a5cff;
+            --green: #43e6a4;
+            --red: #ff5f73;
+            --yellow: #ffc857;
+            --text: #f4f8ff;
+            --muted: #8da4c2;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: var(--text);
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            background:
+                radial-gradient(circle at 7% 5%, rgba(30,128,255,.14), transparent 26%),
+                radial-gradient(circle at 91% 12%, rgba(111,76,255,.12), transparent 25%),
+                radial-gradient(circle at 50% 100%, rgba(0,195,255,.06), transparent 32%),
+                linear-gradient(135deg,var(--bg),var(--bg2) 55%,#02060d);
+            min-height: 100vh;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            border: 1px solid rgba(40,199,255,.08);
+            z-index: 0;
+        }
+
+        body::before {
+            width: 560px;
+            height: 560px;
+            right: -260px;
+            top: 80px;
+            box-shadow: 0 0 100px rgba(49,130,255,.07);
+        }
+
+        body::after {
+            width: 320px;
+            height: 320px;
+            left: -180px;
+            bottom: 80px;
+            box-shadow: 0 0 80px rgba(138,92,255,.07);
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            width: min(1540px, 94%);
+            margin: auto;
+            padding: 28px 0 55px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 30px;
+            padding: 20px 0 28px;
+            border-bottom: 1px solid rgba(90,170,255,.13);
+            position: relative;
+        }
+
+        .header::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 250px;
+            height: 2px;
+            background: linear-gradient(90deg,var(--cyan),var(--blue),transparent);
+            box-shadow: 0 0 18px rgba(40,199,255,.55);
+        }
+
+        .eyebrow {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(38px,5vw,66px);
+            letter-spacing: -2px;
+            line-height: .98;
+            background: linear-gradient(90deg,#fff,#d8f6ff 42%,#6bcfff 72%,#9d83ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            margin: 15px 0 0;
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 6px;
+            border: 1px solid rgba(82,170,255,.12);
+            border-radius: 14px;
+            background: rgba(2,9,18,.58);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav a {
+            padding: 10px 13px;
+            border-radius: 9px;
+            color: #91a9c7;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .nav a:hover {
+            color: #fff;
+            background: rgba(40,199,255,.07);
+            border-color: rgba(40,199,255,.24);
+        }
+
+        .nav a.active {
+            color: #dff8ff;
+            background: linear-gradient(135deg,rgba(40,199,255,.17),rgba(49,130,255,.10));
+            border-color: rgba(40,199,255,.38);
+            box-shadow: 0 0 22px rgba(40,199,255,.10);
+        }
+
+        .toolbar {
+            margin-top: 24px;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            background: rgba(5,15,28,.72);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            backdrop-filter: blur(14px);
+        }
+
+        select, button {
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(75,168,255,.22);
+            background: #071522;
+            color: #eaf7ff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button {
+            background: linear-gradient(100deg,#087ed4,#315ff5);
+            border-color: rgba(115,218,255,.42);
+            box-shadow: 0 8px 25px rgba(20,115,255,.18);
+        }
+
+        .live-status {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(145deg,rgba(11,29,50,.88),rgba(4,13,25,.82));
+            box-shadow: 0 18px 55px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035);
+            backdrop-filter: blur(16px);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            left: 22px;
+            top: 0;
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg,var(--cyan),transparent);
+            box-shadow: 0 0 16px rgba(40,199,255,.45);
+        }
+
+        .label {
+            color: #80a2c8;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            font-weight: 800;
+        }
+
+        .big {
+            margin-top: 10px;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .normal { color: var(--green); }
+        .danger { color: var(--red); }
+        .warn { color: var(--yellow); }
+
+        .section {
+            margin-top: 18px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: linear-gradient(145deg,rgba(11,29,50,.88),rgba(4,13,25,.82));
+            box-shadow: 0 18px 55px rgba(0,0,0,.24);
+            backdrop-filter: blur(16px);
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .section-desc {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .node {
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(83,178,255,.16);
+            border-radius: 14px;
+            background: rgba(3,12,23,.58);
+            position: relative;
+        }
+
+        .node strong {
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        .node span {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .arrow {
+            position: absolute;
+            right: -18px;
+            top: 50%;
+            color: var(--cyan);
+            font-size: 20px;
+            z-index: 2;
+        }
+
+        .demo-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .mode {
+            border: 1px solid rgba(83,178,255,.17);
+            padding: 10px 14px;
+            border-radius: 10px;
+            background: rgba(3,12,23,.62);
+            cursor: pointer;
+            color: #91a9c7;
+        }
+
+        .mode.active {
+            color: #eaf9ff;
+            border-color: rgba(40,199,255,.38);
+            background: rgba(40,199,255,.10);
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .chart {
+            min-height: 320px;
+            position: relative;
+            border: 1px solid rgba(83,178,255,.12);
+            border-radius: 14px;
+            background: rgba(2,9,18,.60);
+            padding: 16px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 255px;
+            display: block;
+        }
+
+        .decision {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(83,178,255,.12);
+            border-radius: 14px;
+            background: rgba(2,9,18,.60);
+        }
+
+        .decision-icon {
+            width: 88px;
+            height: 88px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 38px;
+            border: 1px solid;
+            margin-bottom: 18px;
+        }
+
+        .decision.accept .decision-icon {
+            color: var(--green);
+            border-color: rgba(67,230,164,.35);
+            box-shadow: 0 0 40px rgba(67,230,164,.10);
+        }
+
+        .decision.reject .decision-icon {
+            color: var(--red);
+            border-color: rgba(255,95,115,.38);
+            box-shadow: 0 0 40px rgba(255,95,115,.12);
+        }
+
+        .decision h2 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .decision p {
+            color: var(--muted);
+            max-width: 360px;
+            line-height: 1.6;
+            font-size: 12px;
+        }
+
+        .numbers {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .number {
+            padding: 13px;
+            border-radius: 11px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.06);
+        }
+
+        .number span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .number strong {
+            font-size: 17px;
+        }
+
+        .note {
+            margin-top: 15px;
+            padding: 12px 14px;
+            border-left: 2px solid var(--cyan);
+            background: rgba(40,199,255,.035);
+            color: #829ab7;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        @media(max-width:1050px) {
+            .grid { grid-template-columns: repeat(2,1fr); }
+            .header { flex-direction: column; align-items: flex-start; }
+            .pipeline { grid-template-columns: repeat(3,1fr); }
+            .demo-grid { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width:650px) {
+            .page { width: min(94%, 1540px); }
+            .grid { grid-template-columns: 1fr; }
+            .pipeline { grid-template-columns: 1fr; }
+            .numbers { grid-template-columns: 1fr; }
+            .nav { width: 100%; overflow-x: auto; }
+            .live-status { margin-left: 0; width: 100%; }
+            .arrow { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page">
+
+    <header class="header">
+        <div>
+            <div class="eyebrow">AQUATWIN • SECURITY OPERATIONS</div>
+            <h1>Secure Digital Twin</h1>
+            <p class="subtitle">
+                A dedicated security demonstration for detecting statistically
+                abnormal and temporally inconsistent water-quality telemetry
+                before it is accepted by the Digital Twin.
+            </p>
+        </div>
+
+        <nav class="nav">
+            <a href="/">Digital Twin</a>
+            <a href="/semantic">Semantic Communication</a>
+            <a href="/mqtt">MQTT Telemetry</a>
+            <a href="/security" class="active">Security Demo</a>
+        </nav>
+    </header>
+
+    <div class="toolbar">
+        <select id="river">
+            <option value="han">Han River</option>
+            <option value="jin">Jin River</option>
+        </select>
+
+        <button onclick="runSecurity()">Run Security Engine</button>
+        <button onclick="loadLive()">Refresh Security</button>
+
+        <div class="live-status" id="liveStatus">
+            Loading security state...
+        </div>
+    </div>
+
+    <section class="grid">
+        <div class="card">
+            <div class="label">Security Decision</div>
+            <div class="big normal" id="decision">--</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Isolation Forest Alerts</div>
+            <div class="big" id="ifAlerts">--</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Temporal GRU Alerts</div>
+            <div class="big" id="gruAlerts">--</div>
+        </div>
+
+        <div class="card">
+            <div class="label">Rejected Observations</div>
+            <div class="big" id="rejected">--</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">Hybrid Security Pipeline</div>
+        <div class="section-desc">
+            Two complementary detectors are combined before the telemetry is
+            accepted or rejected by the secure Digital Twin.
+        </div>
+
+        <div class="pipeline">
+            <div class="node">
+                <div>📡</div>
+                <strong>Telemetry</strong>
+                <span>Water-quality observation</span>
+                <div class="arrow">›</div>
+            </div>
+
+            <div class="node">
+                <div>◈</div>
+                <strong>Residuals</strong>
+                <span>Prediction consistency</span>
+                <div class="arrow">›</div>
+            </div>
+
+            <div class="node">
+                <div>◉</div>
+                <strong>Isolation Forest</strong>
+                <span>Statistical detector</span>
+                <div class="arrow">›</div>
+            </div>
+
+            <div class="node">
+                <div>∿</div>
+                <strong>Temporal GRU</strong>
+                <span>Temporal detector</span>
+                <div class="arrow">›</div>
+            </div>
+
+            <div class="node">
+                <div>✓</div>
+                <strong>Security Decision</strong>
+                <span>ACCEPT / REJECT</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-title">Controlled FDI Demonstration</div>
+        <div class="section-desc">
+            A presentation-ready demonstration of how a manipulated dissolved
+            oxygen observation can become temporally inconsistent with the
+            forecast.
+        </div>
+
+        <div class="demo-controls">
+            <div class="mode active" id="normalMode" onclick="setMode('normal')">
+                Normal telemetry
+            </div>
+            <div class="mode" id="attackMode" onclick="setMode('attack')">
+                Simulated FDI
+            </div>
+        </div>
+
+        <div class="demo-grid">
+            <div class="chart">
+                <canvas id="demoChart"></canvas>
+                <div class="numbers">
+                    <div class="number">
+                        <span>Observed DO</span>
+                        <strong id="observed">11.9381 mg/L</strong>
+                    </div>
+                    <div class="number">
+                        <span>GRU residual</span>
+                        <strong id="residual">0.017747</strong>
+                    </div>
+                    <div class="number">
+                        <span>Threshold</span>
+                        <strong>1.079494</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="decision accept" id="demoDecision">
+                <div class="decision-icon" id="decisionIcon">✓</div>
+                <h2 id="decisionText">ACCEPT</h2>
+                <p id="decisionDescription">
+                    The observed sequence remains within the temporal
+                    detector threshold.
+                </p>
+            </div>
+        </div>
+
+        <div class="note">
+            Demonstration values are taken from the project's documented
+            security example: the normal case has a GRU residual of
+            approximately 0.017747, while the manipulated FDI case produces
+            approximately 9.955804 against a 1.079494 threshold.
+            This is a controlled demonstration, not a live sensor attack.
+        </div>
+    </section>
+
+</div>
+
+<script>
+const PAPER = {
+    normal: {
+        observed: 11.9381,
+        predicted: [11.9558, 12.0707, 11.9953, 11.8949, 11.9634, 11.9224],
+        actual:    [11.9381, 11.9487, 11.8371, 11.8253, 11.8322, 11.8067],
+        residual: 0.017747,
+        decision: "ACCEPT"
+    },
+    attack: {
+        observed: 2.0,
+        predicted: [11.9558, 12.0707, 11.9953, 11.8949, 11.9634, 11.9224],
+        actual:    [11.9381, 11.9487, 11.8371, 11.8253, 11.8322, 2.0],
+        residual: 9.955804,
+        decision: "REJECT"
+    }
+};
+
+let currentMode = "normal";
+
+function setMode(mode) {
+    currentMode = mode;
+
+    document.getElementById("normalMode").classList.toggle(
+        "active", mode === "normal"
+    );
+    document.getElementById("attackMode").classList.toggle(
+        "active", mode === "attack"
+    );
+
+    const d = PAPER[mode];
+
+    document.getElementById("observed").textContent =
+        d.observed.toFixed(4) + " mg/L";
+
+    document.getElementById("residual").textContent =
+        d.residual.toFixed(6);
+
+    const box = document.getElementById("demoDecision");
+    const reject = mode === "attack";
+
+    box.className = "decision " + (reject ? "reject" : "accept");
+    document.getElementById("decisionIcon").textContent =
+        reject ? "!" : "✓";
+    document.getElementById("decisionText").textContent =
+        d.decision;
+    document.getElementById("decisionDescription").textContent =
+        reject
+        ? "The manipulated observation creates a temporal residual far above the detector threshold."
+        : "The observed sequence remains within the temporal detector threshold.";
+
+    drawDemo();
+}
+
+function drawDemo() {
+    const canvas = document.getElementById("demoChart");
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+
+    const d = PAPER[currentMode];
+    const all = [...d.predicted, ...d.actual];
+    let min = Math.min(...all);
+    let max = Math.max(...all);
+    const margin = (max-min || 1) * .12;
+    min -= margin;
+    max += margin;
+
+    const pad = {l:45,r:18,t:20,b:30};
+    const pw = w-pad.l-pad.r;
+    const ph = h-pad.t-pad.b;
+
+    ctx.strokeStyle = "rgba(105,160,205,.10)";
+    ctx.fillStyle = "#7189a6";
+    ctx.font = "10px Segoe UI";
+
+    for(let i=0;i<=4;i++){
+        const y=pad.t+ph*i/4;
+        ctx.beginPath();
+        ctx.moveTo(pad.l,y);
+        ctx.lineTo(w-pad.r,y);
+        ctx.stroke();
+
+        const v=max-(max-min)*i/4;
+        ctx.textAlign="right";
+        ctx.fillText(v.toFixed(1),pad.l-7,y+3);
+    }
+
+    function xy(i,v){
+        return {
+            x:pad.l+pw*i/(d.predicted.length-1),
+            y:pad.t+ph*(max-v)/(max-min)
+        };
+    }
+
+    function line(values, stroke, dash=false){
+        ctx.beginPath();
+        values.forEach((v,i)=>{
+            const p=xy(i,v);
+            if(i===0) ctx.moveTo(p.x,p.y);
+            else ctx.lineTo(p.x,p.y);
+        });
+        ctx.strokeStyle=stroke;
+        ctx.lineWidth=2;
+        ctx.setLineDash(dash?[6,5]:[]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    line(d.predicted,"#8a9dff",true);
+    line(d.actual,currentMode==="attack" ? "#ff5f73" : "#54d9ff");
+
+    d.actual.forEach((v,i)=>{
+        const p=xy(i,v);
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3.2,0,Math.PI*2);
+        ctx.fillStyle=currentMode==="attack" ? "#ff7080" : "#70e0ff";
+        ctx.fill();
+    });
+
+    ctx.fillStyle="#7189a6";
+    ctx.textAlign="center";
+    for(let i=0;i<6;i++){
+        ctx.fillText("t"+(i+1),xy(i,d.actual[i]).x,h-9);
+    }
+
+    ctx.textAlign="left";
+    ctx.fillStyle="#8a9dff";
+    ctx.fillText("Forecast",pad.l,13);
+    ctx.fillStyle=currentMode==="attack" ? "#ff7080" : "#70e0ff";
+    ctx.fillText("Observed",pad.l+65,13);
+}
+
+async function loadLive() {
+    const river = document.getElementById("river").value;
+
+    try {
+        const response = await fetch(
+            `/api/security/${river}?t=${Date.now()}`,
+            {cache:"no-store"}
+        );
+
+        const data = await response.json();
+
+        if(data.status === "not_available") {
+            document.getElementById("liveStatus").textContent =
+                "No security summary available yet.";
+            return;
+        }
+
+        document.getElementById("decision").textContent =
+            data.decision || data.final_decision || "--";
+
+        document.getElementById("ifAlerts").textContent =
+            data.if_alerts ?? data.isolation_forest_alerts ?? "--";
+
+        document.getElementById("gruAlerts").textContent =
+            data.gru_alerts ?? data.temporal_gru_alerts ?? "--";
+
+        document.getElementById("rejected").textContent =
+            data.reject_count ?? data.rejected ?? data.rejects ?? "--";
+
+        document.getElementById("liveStatus").textContent =
+            `${river === "han" ? "Han" : "Jin"} River • live security summary loaded`;
+
+    } catch(error) {
+        document.getElementById("liveStatus").textContent =
+            "Security summary unavailable";
+    }
+}
+
+async function runSecurity() {
+    document.getElementById("liveStatus").textContent =
+        "Running hybrid security engine...";
+
+    try {
+        const response = await fetch("/api/run/security", {
+            method:"POST"
+        });
+
+        const data = await response.json();
+
+        document.getElementById("liveStatus").textContent =
+            data.message || "Security engine started.";
+
+        setTimeout(loadLive, 1200);
+    } catch(error) {
+        document.getElementById("liveStatus").textContent =
+            "Could not start security engine.";
+    }
+}
+
+document.getElementById("river").addEventListener("change", loadLive);
+
+window.addEventListener("resize", drawDemo);
+
+setMode("normal");
+loadLive();
+</script>
+</body>
+</html>

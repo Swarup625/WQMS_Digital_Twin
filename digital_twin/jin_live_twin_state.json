@@ -1,0 +1,183 @@
+{
+    "updated_at": "2026-10-08T15:25:04.096354",
+    "dataset": "Jin",
+    "source": "public_dataset_simulator",
+    "sequence": 2176,
+    "timestamp": "2026-10-08T15:11:33.918884",
+    "history_length": 24,
+    "current_state": {
+        "WT": 16.720000000000006,
+        "pH": 7.234200000000002,
+        "DO": 8.272771561771812,
+        "CODMn": 1.6726571428571433,
+        "NH3-N": 0.0463285714285714,
+        "TP": 0.09886,
+        "TN": 1.6861428571428576,
+        "EC": 370.8081895881908,
+        "Turbidity": 1.168142968142896
+    },
+    "forecast": {
+        "WT": {
+            "current_value": 16.719999313354492,
+            "predicted_value": 16.670913670823833,
+            "difference": -0.04908564253065961,
+            "model": "GRU"
+        },
+        "pH": {
+            "current_value": 7.2342000007629395,
+            "predicted_value": 7.267660626160502,
+            "difference": 0.03346062539756289,
+            "model": "LSTM"
+        },
+        "DO": {
+            "current_value": 8.272771835327148,
+            "predicted_value": 8.519701381665357,
+            "difference": 0.24692954633820818,
+            "model": "GRU"
+        },
+        "CODMn": {
+            "current_value": 1.6726571321487427,
+            "predicted_value": 1.8097193972647818,
+            "difference": 0.13706226511603914,
+            "model": "GRU"
+        },
+        "NH3-N": {
+            "current_value": 0.04632857069373131,
+            "predicted_value": 0.046099539810737916,
+            "difference": -0.0002290308829933918,
+            "model": "GRU"
+        },
+        "TP": {
+            "current_value": 0.098860003054142,
+            "predicted_value": 0.098860003054142,
+            "difference": 0.0,
+            "model": "Persistence"
+        },
+        "TN": {
+            "current_value": 1.6861428022384644,
+            "predicted_value": 1.6908916844520523,
+            "difference": 0.004748882213587935,
+            "model": "GRU"
+        },
+        "EC": {
+            "current_value": 370.8081970214844,
+            "predicted_value": 360.02031388683315,
+            "difference": -10.787883134651224,
+            "model": "GRU"
+        },
+        "Turbidity": {
+            "current_value": 1.1681429147720337,
+            "predicted_value": 2.2424275556822835,
+            "difference": 1.0742846409102498,
+            "model": "LSTM"
+        }
+    },
+    "anomaly": {
+        "status": "NORMAL",
+        "anomalous_parameters": [],
+        "parameter_status": {
+            "WT": "NORMAL",
+            "pH": "NORMAL",
+            "DO": "NORMAL",
+            "CODMn": "NORMAL",
+            "NH3-N": "NORMAL",
+            "TP": "NORMAL",
+            "TN": "NORMAL",
+            "EC": "NORMAL",
+            "Turbidity": "NORMAL"
+        },
+        "residuals": {
+            "WT": {
+                "actual": 16.720000000000006,
+                "predicted": 17.223410173924897,
+                "absolute_residual": 0.5034101739248911,
+                "threshold": 2.1156076232461016,
+                "status": "NORMAL"
+            },
+            "pH": {
+                "actual": 7.234200000000002,
+                "predicted": 7.236673742161093,
+                "absolute_residual": 0.002473742161090975,
+                "threshold": 0.06346731178358819,
+                "status": "NORMAL"
+            },
+            "DO": {
+                "actual": 8.272771561771812,
+                "predicted": 8.159533251846788,
+                "absolute_residual": 0.11323830992502337,
+                "threshold": 0.4593138286373404,
+                "status": "NORMAL"
+            },
+            "CODMn": {
+                "actual": 1.6726571428571433,
+                "predicted": 1.8994566927912262,
+                "absolute_residual": 0.2267995499340829,
+                "threshold": 0.7415970507726757,
+                "status": "NORMAL"
+            },
+            "NH3-N": {
+                "actual": 0.0463285714285714,
+                "predicted": 0.046930451953947086,
+                "absolute_residual": 0.0006018805253756865,
+                "threshold": 0.0359643668287919,
+                "status": "NORMAL"
+            },
+            "TP": {
+                "actual": 0.09886,
+                "predicted": 0.10437428206205368,
+                "absolute_residual": 0.005514282062053677,
+                "threshold": 0.045347704316580376,
+                "status": "NORMAL"
+            },
+            "TN": {
+                "actual": 1.6861428571428576,
+                "predicted": 1.6737313178758528,
+                "absolute_residual": 0.012411539267004779,
+                "threshold": 0.1346368599037606,
+                "status": "NORMAL"
+            },
+            "EC": {
+                "actual": 370.8081895881908,
+                "predicted": 363.969654399128,
+                "absolute_residual": 6.8385351890628385,
+                "threshold": 28.65589982358113,
+                "status": "NORMAL"
+            },
+            "Turbidity": {
+                "actual": 1.168142968142896,
+                "predicted": 1.7612350181848626,
+                "absolute_residual": 0.5930920500419665,
+                "threshold": 13.010531339995884,
+                "status": "NORMAL"
+            }
+        },
+        "threshold_source": "anomaly_thresholds.json",
+        "threshold_method": "mean_abs_residual + 3 * std_abs_residual"
+    },
+    "security": {
+        "decision": "ACCEPT",
+        "detector": "NONE",
+        "isolation_forest": {
+            "alert": false,
+            "prediction": 1
+        },
+        "temporal_gru": {
+            "alert": false,
+            "score": -0.0736057236790657,
+            "threshold": 6.191640377044678,
+            "sequence_length": 12
+        },
+        "residual_vector": {
+            "WT": -0.5034101605415344,
+            "pH": -0.0024737422354519367,
+            "DO": 0.11323831230401993,
+            "CODMn": -0.22679954767227173,
+            "NH3-N": -0.0006018805433996022,
+            "TP": -0.005514282267540693,
+            "TN": 0.012411539442837238,
+            "EC": 6.838535308837891,
+            "Turbidity": -0.5930920243263245
+        }
+    },
+    "semantic": null
+}

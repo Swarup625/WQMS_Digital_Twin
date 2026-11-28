@@ -1,0 +1,17 @@
+WQMS DIGITAL TWIN - SECURITY LATENCY EVALUATION
+============================================================
+
+                 Detector    Mean_ms  Median_ms    Std_ms     P95_ms     P99_ms     Max_ms
+Isolation Forest - Normal  24.922024  19.734449 11.800811  38.043602  78.448890 137.338340
+   Isolation Forest - FDI  23.185595  19.566416  6.016027  34.667102  38.758093  43.198909
+                      GRU  80.250962  72.337221 18.294415 126.683566 138.068802 155.633714
+        IF + GRU - Normal 106.114954  93.990230 25.797414 161.707613 179.650715 283.249126
+           IF + GRU - FDI 106.289525  95.270893 25.250373 162.620295 183.451692 306.401111
+
+KEY OBSERVATIONS
+----------------------------------------
+Isolation Forest provides statistical anomaly detection.
+GRU provides temporal FDI detection.
+GRU has higher computational cost than Isolation Forest.
+The combined IF + GRU detector has approximately 106 ms mean latency and approximately 162 ms P95 latency in this execution environment.
+Latency measurements were obtained in the current Colab/Python execution environment and should not be interpreted as embedded-device latency.

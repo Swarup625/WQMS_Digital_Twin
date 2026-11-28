@@ -1,0 +1,12 @@
+{
+    "dataset": "Han",
+    "total_rows": 300,
+    "isolation_forest_alerts": 3,
+    "temporal_gru_alerts": 3,
+    "both_detectors_alert": 2,
+    "accept_count": 296,
+    "reject_count": 4,
+    "reject_percentage": 1.3333333333333333,
+    "temporal_gru_threshold": 8.382633209228516,
+    "decision_logic": "REJECT if Isolation Forest OR Temporal GRU detects inconsistency"
+}

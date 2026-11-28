@@ -1,0 +1,105 @@
+WQMS DIGITAL TWIN - DATASET REPORT
+======================================================================
+
+Number of datasets: 2
+
+
+======================================================================
+DATASET: Han_River_processed.csv
+======================================================================
+Rows: 7294
+Columns: 20
+
+Columns:
+  - date (object)
+  - WT (float64)
+  - pH (float64)
+  - DO (float64)
+  - CODMn (float64)
+  - NH3-N (float64)
+  - TP (float64)
+  - TN (float64)
+  - EC (float64)
+  - Turbidity (float64)
+  - hour (int64)
+  - day_of_year (int64)
+  - month (int64)
+  - day_of_week (int64)
+  - hour_sin (float64)
+  - hour_cos (float64)
+  - doy_sin (float64)
+  - doy_cos (float64)
+  - complete_measurement (bool)
+  - split (object)
+
+Seven parameters:
+  ✓ pH: ['pH']
+  ✓ Turbidity: ['Turbidity']
+  ✗ Temperature: NOT FOUND
+  ✗ TDS: NOT FOUND
+  ✓ EC: ['EC']
+  ✓ DO: ['DO', 'doy_sin', 'doy_cos']
+  ✗ ORP: NOT FOUND
+
+Missing values:
+  WT: 811 (11.12%)
+  pH: 811 (11.12%)
+  DO: 811 (11.12%)
+  CODMn: 818 (11.21%)
+  NH3-N: 811 (11.12%)
+  TP: 812 (11.13%)
+  TN: 811 (11.12%)
+  EC: 811 (11.12%)
+  Turbidity: 811 (11.12%)
+
+Duplicate rows: 0
+
+======================================================================
+DATASET: Jin_River_processed.csv
+======================================================================
+Rows: 7293
+Columns: 20
+
+Columns:
+  - date (object)
+  - WT (float64)
+  - pH (float64)
+  - DO (float64)
+  - CODMn (float64)
+  - NH3-N (float64)
+  - TP (float64)
+  - TN (float64)
+  - EC (float64)
+  - Turbidity (float64)
+  - hour (int64)
+  - day_of_year (int64)
+  - month (int64)
+  - day_of_week (int64)
+  - hour_sin (float64)
+  - hour_cos (float64)
+  - doy_sin (float64)
+  - doy_cos (float64)
+  - complete_measurement (bool)
+  - split (object)
+
+Seven parameters:
+  ✓ pH: ['pH']
+  ✓ Turbidity: ['Turbidity']
+  ✗ Temperature: NOT FOUND
+  ✗ TDS: NOT FOUND
+  ✓ EC: ['EC']
+  ✓ DO: ['DO', 'doy_sin', 'doy_cos']
+  ✗ ORP: NOT FOUND
+
+Missing values:
+  WT: 1066 (14.62%)
+  pH: 1066 (14.62%)
+  DO: 1066 (14.62%)
+  CODMn: 1066 (14.62%)
+  NH3-N: 1066 (14.62%)
+  TP: 1068 (14.64%)
+  TN: 1066 (14.62%)
+  EC: 1066 (14.62%)
+  Turbidity: 1103 (15.12%)
+
+Duplicate rows: 0

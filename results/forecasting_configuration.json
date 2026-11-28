@@ -1,0 +1,15 @@
+﻿{
+    "project_directory": "D:/WQMS_Digital_Twin",
+    "window_size": 24,
+    "sampling_interval": "4 hours",
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15000000000000005,
+    "models": [
+        "Persistence",
+        "LSTM",
+        "GRU"
+    ],
+    "forecast_type": "one-step multi-parameter forecasting",
+    "parameters": "automatically detected from dataset"
+}
